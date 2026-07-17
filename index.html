@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#0B0E16">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B0E16">
+<meta name="description" content="Ken Training Program. Plan and log for run club, Novi, the bike and the barbell.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ken Training">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0E16'/%3E%3Crect x='6' y='10' width='20' height='12' rx='6' fill='none' stroke='%234A7CFF' stroke-width='2.6'/%3E%3Ccircle cx='20' cy='10' r='2.3' fill='%23FF6B4A'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0E16'/%3E%3Crect x='6' y='10' width='20' height='12' rx='6' fill='none' stroke='%234A7CFF' stroke-width='2.6'/%3E%3Ccircle cx='20' cy='10' r='2.3' fill='%23FF6B4A'/%3E%3C/svg%3E">
+<title>Ken Training Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0B0E16; --card:#151A28; --card-2:#1D2334; --card-3:#262D42;
+    --ink:#F2F5FF; --ink-soft:rgba(226,232,250,.76); --ink-dim:rgba(226,232,250,.56); --ink-faint:rgba(226,232,250,.35);
+    --line:rgba(226,232,250,.1); --line-2:rgba(226,232,250,.06);
+    --blue:#4A7CFF; --blue-soft:#7FA0FF; --coral:#FF6B4A; --coral-soft:#FF9E7F;
+    --teal:#30E0C4; --teal-soft:#8FF2DE; --violet:#9D7BFF; --amber:#FFB020; --red:#FF5470;
+    --blue-bg:rgba(74,124,255,.16); --coral-bg:rgba(255,107,74,.15); --teal-bg:rgba(48,224,196,.13);
+    --violet-bg:rgba(157,123,255,.16); --amber-bg:rgba(255,176,32,.14); --red-bg:rgba(255,84,112,.15);
+    --shadow:0 10px 30px rgba(0,0,0,.5);
+    --r-lg:24px; --r:18px; --r-sm:12px; --pill:999px;
+    --fd:'Space Grotesk',system-ui,sans-serif;
+    --fb:'IBM Plex Sans',system-ui,sans-serif;
+    --fm:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  .bg-layer{position:fixed;inset:0;background:#0B0E16;z-index:-1;pointer-events:none}
+  .shell{background:var(--bg);min-height:100vh;position:relative;z-index:0;overflow-x:hidden;padding:env(safe-area-inset-top) 0 calc(108px + env(safe-area-inset-bottom))}
+  html{background:#0B0E16;-webkit-text-size-adjust:100%}
+  body{background:#0B0E16;color:var(--ink);font-family:var(--fb);font-size:16px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(74,124,255,.45)}
+
+  header{max-width:620px;margin:0 auto;padding:22px 20px 6px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .kicker{font-family:var(--fd);font-size:1.3rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:baseline;gap:9px}
+  .kicker::before{content:none}
+  .kicker small{font-family:var(--fm);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);font-weight:600}
+  .logo{width:40px;height:40px;border-radius:12px;background:#10141F;border:1px solid var(--line-2);display:grid;place-items:center;flex:none}
+  .logo svg{width:26px;height:26px}
+
+  .wrap{max-width:620px;margin:0 auto;padding:0 16px}
+  #content{display:flex;flex-direction:column;gap:13px;padding-top:10px;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(16,20,31,.82);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-top:1px solid rgba(226,232,250,.07);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar-inner{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .tbtn{appearance:none;border:0;background:transparent;border-radius:13px;padding:8px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;color:var(--ink-faint);position:relative}
+  .tbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .tbtn span{font-family:var(--fm);font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .tbtn.on{color:var(--blue-soft)}
+  .tbtn.on::after{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:18px;height:3px;border-radius:0 0 3px 3px;background:var(--blue)}
+  .tbtn:active{transform:scale(.94)}
+
+  .card{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:15px 16px}
+  .card-k{font-family:var(--fm);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);font-weight:600;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .card-title{font-family:var(--fd);font-size:1.15rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.15}
+  .mono{font-family:var(--fm)}
+
+  .lanes-card{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:16px 16px 13px}
+  .lane-row{margin-bottom:14px}
+  .lane-row:last-of-type{margin-bottom:0}
+  .lane-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+  .lane-lab{font-family:var(--fm);font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .lane-val{font-family:var(--fd);font-size:1.24rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .lane-val small{font-family:var(--fm);font-size:.56em;font-weight:500;color:var(--ink-dim)}
+  .lane{position:relative;height:17px;border-radius:var(--pill);background:#10141F;border:1px solid var(--line-2);overflow:hidden}
+  .lane::before{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,rgba(226,232,250,.16) 0 7px,transparent 7px 17px)}
+  .lane-fill{position:absolute;top:0;bottom:0;left:0;min-width:15px;border-radius:var(--pill)}
+  .lane-fill::after{content:"";position:absolute;top:50%;right:3px;width:9px;height:9px;border-radius:50%;background:#fff;transform:translateY(-50%);box-shadow:0 0 9px 1px rgba(255,255,255,.55)}
+  .lanes-cap{font-size:.68rem;color:var(--ink-faint);margin-top:12px;line-height:1.4}
+
+  .hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#1A2136 0%,#10141F 72%);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:22px 20px 20px}
+  .hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:6px}
+  .target .tlabel{font-family:var(--fm);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);font-weight:600;margin-bottom:4px}
+  .target .tbig{font-family:var(--fd);font-weight:700;font-size:2.7rem;line-height:.92;letter-spacing:-.03em;color:var(--ink)}
+  .target .tbig em{font-style:normal;color:var(--coral)}
+  .toattempt{text-align:right;flex:none}
+  .toattempt .n{font-family:var(--fd);font-weight:700;font-size:1.8rem;line-height:1;color:var(--ink)}
+  .toattempt .l{font-family:var(--fm);font-size:.52rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-top:4px}
+  .stat-row{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{background:rgba(226,232,250,.05);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:10px 10px}
+  .stat-k{font-family:var(--fm);font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-bottom:5px}
+  .stat-v{font-family:var(--fd);font-size:1.16rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.05}
+  .stat-v small{font-family:var(--fm);font-size:.56em;color:var(--ink-dim);font-weight:500}
+
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .kpi{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:12px 13px}
+  .kpi-n{font-family:var(--fd);font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--ink)}
+  .kpi-n small{font-family:var(--fm);font-size:.5em;font-weight:500;color:var(--ink-dim)}
+  .kpi-l{font-family:var(--fm);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-top:5px}
+  .pill{display:inline-block;font-family:var(--fm);font-size:.54rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:var(--pill)}
+  .pill.good{background:var(--teal-bg);color:var(--teal)}
+  .pill.amber{background:var(--amber-bg);color:var(--amber)}
+  .pill.red{background:var(--red-bg);color:var(--red)}
+  .pill.blue{background:var(--blue-bg);color:var(--blue-soft)}
+
+  .banner{border-radius:var(--r);padding:12px 14px;font-size:.84rem;line-height:1.45;border:1px solid}
+  .banner.amber{background:var(--amber-bg);border-color:rgba(255,176,32,.3);color:#FFD07F}
+  .banner.red{background:var(--red-bg);border-color:rgba(255,84,112,.32);color:#FF9DB1}
+  .banner strong{font-family:var(--fd);color:inherit}
+
+  .evts{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .evt{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:11px 13px}
+  .evt-n{font-family:var(--fd);font-size:1.5rem;font-weight:700;letter-spacing:-.02em;color:var(--blue-soft);line-height:1}
+  .evt-n small{font-family:var(--fm);font-size:.48em;color:var(--ink-dim);font-weight:500}
+  .evt-l{font-family:var(--fm);font-size:.54rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-top:5px;line-height:1.35}
+  .evt.hot .evt-n{color:var(--coral)}
+
+  .fld{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
+  .fld label{font-family:var(--fm);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);font-weight:600}
+  .fld input[type=text],.fld input[type=number],.fld input[type=date],.fld select,.fld textarea{font-family:var(--fm);font-size:16px;color:var(--ink);background:var(--card-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;width:100%;text-align:left}
+  .fld input[type=date]{min-height:42px;-webkit-appearance:none;appearance:none}
+  .fld input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+  .fld input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}
+  .fld textarea{font-family:var(--fb);min-height:56px;resize:vertical}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blue);background:var(--card-3)}
+  ::placeholder{color:var(--ink-faint)}
+  .range-row{display:flex;align-items:center;gap:12px}
+  .range-row input[type=range]{flex:1;accent-color:var(--blue);height:30px}
+  .range-row output{font-family:var(--fd);font-weight:700;font-size:1.3rem;min-width:2ch;text-align:right;color:var(--ink)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{appearance:none;border:0;cursor:pointer;font-family:var(--fd);font-weight:600;font-size:.94rem;border-radius:var(--pill);padding:12px 18px;background:var(--blue);color:#fff}
+  .btn:active{transform:scale(.97);filter:brightness(.88)}
+  .btn.ghost{background:var(--card-2);color:var(--blue-soft)}
+  .btn.danger{background:var(--red-bg);color:var(--red);border:1px solid rgba(255,84,112,.3)}
+  .btn.small{font-size:.74rem;padding:7px 12px}
+  .btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+
+  .chart{width:100%;height:auto;display:block}
+  .chart-cap{font-size:.68rem;color:var(--ink-faint);margin-top:7px;line-height:1.45}
+  .legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:8px}
+  .legend span{font-family:var(--fm);font-size:.56rem;color:var(--ink-dim);display:flex;align-items:center;gap:5px}
+  .legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+  .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .res{background:var(--card-2);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:10px 11px}
+  .res-k{font-family:var(--fm);font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;margin-bottom:3px}
+  .res-v{font-family:var(--fd);font-size:1.18rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .res-v small{font-family:var(--fm);font-size:.56em;color:var(--ink-dim);font-weight:500}
+  .anch{display:flex;align-items:center;justify-content:space-between;gap:11px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+  .anch:last-child{border-bottom:0}
+  .anch-l{font-size:.82rem;color:var(--ink-soft);flex:1;min-width:0}
+  .anch-l b{font-family:var(--fd);color:var(--ink);font-weight:600}
+  .anch-v{font-family:var(--fd);font-weight:700;font-size:1.08rem;letter-spacing:-.01em;color:var(--teal);display:flex;align-items:center;gap:7px;flex:none;text-align:right;white-space:nowrap}
+
+  .phase{display:flex;gap:13px;align-items:flex-start;margin:20px 4px 3px}
+  .phase-ix{font-family:var(--fd);font-size:1.7rem;font-weight:700;letter-spacing:-.02em;line-height:1;flex:none;color:var(--blue-soft);min-width:1.7em}
+  .phase-ix.coral{color:var(--coral)}
+  .phase-name{font-family:var(--fd);font-size:1.18rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.1}
+  .phase-dates{font-family:var(--fm);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-top:3px}
+  .focus-detail{margin-top:6px}
+  .focus-detail>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--fm);font-size:.58rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);padding:4px 0}
+  .focus-detail>summary::-webkit-details-marker{display:none}
+  .focus-detail>summary .se-arrow{transition:transform .2s ease;flex:none}
+  .focus-detail[open]>summary .se-arrow{transform:rotate(180deg)}
+  .focus-body{margin-top:5px;font-size:.82rem;line-height:1.45;color:var(--ink-dim)}
+
+  details.week{background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+  details.week>summary{list-style:none;cursor:pointer;padding:14px 15px;display:flex;align-items:center;gap:11px}
+  details.week>summary::-webkit-details-marker{display:none}
+  details.week.current{border-color:rgba(74,124,255,.6);box-shadow:0 0 0 1px rgba(74,124,255,.4)}
+  .wk-main{flex:1;min-width:0}
+  .wk-label{font-family:var(--fd);font-size:1.05rem;font-weight:700;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.15}
+  .wk-now{font-family:var(--fm);font-size:.48rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blue);padding:3px 8px;border-radius:var(--pill);font-weight:600}
+  .wk-range{font-family:var(--fm);font-size:.62rem;color:var(--ink-faint);margin-top:3px}
+  .wk-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+  .wk-km{font-family:var(--fm);font-size:.6rem;font-weight:600;color:var(--coral);background:var(--coral-bg);padding:3px 8px;border-radius:var(--pill)}
+  .wk-bike{font-family:var(--fm);font-size:.6rem;font-weight:600;color:var(--teal);background:var(--teal-bg);padding:3px 8px;border-radius:var(--pill)}
+  .wk-prog{font-family:var(--fm);font-size:.58rem;color:var(--ink-faint)}
+  .wk-arrow{font-family:var(--fm);font-size:.74rem;color:var(--ink-faint);transition:transform .25s ease;flex:none;align-self:center}
+  details.week[open]>summary .wk-arrow{transform:rotate(180deg)}
+  .week-body{padding:1px 11px 12px;display:flex;flex-direction:column;gap:6px}
+
+  .note-detail{margin-top:6px}
+  .note-detail>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--fm);font-size:.58rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);padding:5px 4px}
+  .note-detail>summary::-webkit-details-marker{display:none}
+  .note-detail>summary .se-arrow{transition:transform .2s ease;flex:none}
+  .note-detail[open]>summary .se-arrow{transform:rotate(180deg)}
+  .note-body{font-size:.78rem;line-height:1.45;color:var(--ink-dim);padding:8px 10px;background:var(--card-2);border-radius:10px;margin-top:4px}
+
+  .day{display:flex;align-items:flex-start;gap:10px;padding:10px 10px;background:var(--card-2);border:1px solid var(--line-2);border-radius:13px}
+  .day.done{background:var(--teal-bg);border-color:rgba(48,224,196,.24)}
+  .day.today{box-shadow:0 0 0 1.5px var(--blue)}
+  .day.rest{background:rgba(226,232,250,.03);border-style:dashed;border-color:rgba(226,232,250,.1)}
+  .d-date{font-family:var(--fm);font-size:.62rem;font-weight:600;color:var(--ink-soft);width:58px;flex:none;line-height:1.35;padding-top:1px}
+  .d-date .dn{color:var(--ink-faint);font-weight:500}
+  .d-body{flex:1;min-width:0}
+  .d-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}
+  .tag{font-family:var(--fm);font-size:.52rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:6px;line-height:1;white-space:nowrap}
+  .tag.key{background:var(--coral-bg);color:var(--coral)}
+  .tag.long{background:var(--teal-bg);color:var(--teal)}
+  .tag.race,.tag.test{background:var(--blue-bg);color:var(--blue-soft)}
+  .tag.attempt{background:var(--coral);color:#fff}
+  .tag.strength{background:var(--violet-bg);color:#C4AFFF}
+  .tag.cross{background:var(--teal-bg);color:var(--teal)}
+  .tag.hybrid{background:var(--amber-bg);color:var(--amber)}
+  .tag.primer{background:var(--blue-bg);color:var(--blue-soft)}
+  .tag.easy,.tag.rest{background:rgba(226,232,250,.08);color:var(--ink-dim)}
+  .d-text{font-size:.85rem;line-height:1.42;color:var(--ink-soft)}
+  .day.done .d-text{color:var(--ink-dim)}
+  .mv{border-bottom:1px dotted var(--ink-faint)}
+  [contenteditable="true"]{cursor:text;-webkit-user-modify:read-write-plaintext-only}
+  [contenteditable="true"]:focus{outline:none;background:rgba(74,124,255,.18);border-radius:3px;border-bottom:1px solid var(--blue)}
+  .edit-hint{font-family:var(--fm);font-size:.62rem;color:var(--ink-faint);text-align:center;margin:0 0 12px;padding:0 14px;line-height:1.45}
+  .d-metrics{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;width:100%;min-width:0}
+  .m{font-family:var(--fm);font-size:.58rem;font-weight:500;color:var(--ink-soft);background:rgba(226,232,250,.05);border:1px solid var(--line-2);border-radius:7px;padding:3px 7px;line-height:1.35;white-space:normal;overflow-wrap:break-word;max-width:100%;min-width:0}
+  .m .mk{color:var(--ink-faint);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-right:4px;white-space:nowrap}
+  .day.done .m{opacity:.6}
+
+  .str-detail{margin-top:8px;border-top:1px solid var(--line-2);padding-top:8px}
+  .str-detail>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--fm);font-size:.62rem;font-weight:600;color:var(--blue-soft)}
+  .str-detail>summary::-webkit-details-marker{display:none}
+  .str-detail>summary .se-arrow{transition:transform .2s ease;flex:none}
+  .str-detail[open]>summary .se-arrow{transform:rotate(180deg)}
+  .str-block{margin-top:9px;font-family:var(--fm);font-size:.62rem;line-height:1.4;color:#C4AFFF;background:var(--violet-bg);border:1px solid rgba(157,123,255,.3);border-radius:8px;padding:7px 9px}
+  .str-list{list-style:none;margin-top:9px;display:flex;flex-direction:column;gap:9px;counter-reset:se}
+  .str-list li{position:relative;padding-left:19px;padding-right:24px}
+  .str-list li::before{counter-increment:se;content:counter(se);position:absolute;left:0;top:1px;font-family:var(--fm);font-size:.6rem;font-weight:600;color:var(--ink-faint)}
+  .se-n{display:block;font-size:.8rem;font-weight:600;color:var(--ink);line-height:1.3}
+  .se-s{display:block;font-family:var(--fm);font-size:.66rem;color:var(--teal);margin-top:1px;line-height:1.3}
+  .se-log{display:block;font-family:var(--fm);font-size:.66rem;color:var(--ink-soft);margin-top:4px}
+  .se-lk{color:var(--ink-faint);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-right:5px}
+  .se-actual{border-bottom:1px dotted var(--blue);color:var(--ink);min-width:74px;display:inline-block;padding:0 1px}
+  .se-actual:empty::before{content:attr(data-ph);color:var(--ink-faint)}
+  .se-x{position:absolute;top:-2px;right:-4px;width:24px;height:24px;border:0;background:transparent;color:var(--ink-faint);font-size:1.05rem;line-height:1;cursor:pointer;border-radius:6px;padding:0}
+  .se-x:active{background:var(--red-bg);color:var(--red)}
+  .str-add{margin-top:11px;appearance:none;border:1px dashed rgba(226,232,250,.18);background:rgba(226,232,250,.04);color:var(--blue-soft);font-family:var(--fd);font-weight:600;font-size:.76rem;border-radius:var(--r-sm);padding:10px 12px;cursor:pointer;width:100%}
+  .str-add:active{transform:scale(.99)}
+  .str-hint{font-family:var(--fm);font-size:.58rem;color:var(--ink-faint);margin-top:8px;line-height:1.4}
+  .str-fin{margin-top:8px;padding-left:19px;font-size:.74rem;line-height:1.35;color:var(--ink-dim)}
+
+  .d-check{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid rgba(226,232,250,.22);background:transparent;display:grid;place-items:center;cursor:pointer;padding:0;margin-top:1px;transition:transform .15s,border-color .2s,background .2s}
+  .d-check svg{width:13px;height:13px;fill:none;stroke:#0B0E16;stroke-width:3.6;opacity:0;transition:opacity .15s}
+  .day.done .d-check{background:var(--teal);border-color:transparent}
+  .day.done .d-check svg{opacity:1}
+  .d-check:active{transform:scale(.88)}
+
+  .toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);background:var(--card-3);color:var(--ink);font-family:var(--fb);font-weight:600;font-size:.74rem;padding:10px 17px;border-radius:var(--pill);box-shadow:var(--shadow);border:1px solid var(--line);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{max-width:620px;margin:28px auto 0;padding:0 20px}
+  .footer-tag{text-align:center;font-family:var(--fm);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);line-height:1.9}
+  .disclaimer{max-width:560px;margin:14px auto 0;padding-top:13px;border-top:1px solid var(--line-2);font-size:.72rem;line-height:1.6;color:var(--ink-dim);text-align:left}
+  .disclaimer strong{color:var(--ink-soft);font-weight:700}
+
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:var(--r)}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+  @media print{
+    .bg-layer,.tabbar{display:none}
+    html,body,.shell,.hero,.card,.lanes-card,details.week,.day{background:#fff !important;color:#111 !important;box-shadow:none !important}
+  }
+</style>
+</head>
+<body style="background:#0B0E16">
+
+<div class="bg-layer" aria-hidden="true" style="position:fixed;inset:0;background:#0B0E16;z-index:-1;pointer-events:none"></div>
+
+<div class="shell">
+
+<header>
+  <div class="kicker">KEN <small>training program</small></div>
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="10" width="20" height="12" rx="6" fill="none" stroke="#4A7CFF" stroke-width="2.6"></rect><circle cx="20" cy="10" r="2.3" fill="#FF6B4A"></circle></svg></div>
+</header>
+
+<div class="wrap">
+  <main id="content" aria-label="Ken Training Program"></main>
+
+  <footer>
+    <div class="footer-tag">run club · Novi · the bike · the barbell</div>
+    <div class="disclaimer">
+      <strong>Note.</strong> This plan returns from a tibial stress fracture, so the bone-safety rules are not optional. Stop on focal pain, hold the cut-back weeks, and see a doctor or physiotherapist if anything flares. The trackers here are self-monitoring aids, not medical advice. Training carries risk, and this is a personal plan.
+    </div>
+  </footer>
+</div>
+
+</div>
+
+<nav class="tabbar" aria-label="App sections"><div class="tabbar-inner">
+  <button class="tbtn" data-tab="today" aria-label="Today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="2.6"></circle></svg><span>Today</span></button>
+  <button class="tbtn" data-tab="plan" aria-label="Plan"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"></rect><path d="M3.5 9.5h17M8 3v4M16 3v4"></path></svg><span>Plan</span></button>
+  <button class="tbtn" data-tab="trends" aria-label="Trends"><svg viewBox="0 0 24 24"><path d="M4 19.5 10 12l4 3.5 6-8"></path><circle cx="20" cy="7.5" r="1.6"></circle></svg><span>Trends</span></button>
+  <button class="tbtn" data-tab="tools" aria-label="Tools"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"></path><circle cx="9" cy="7" r="2"></circle><circle cx="15" cy="12" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg><span>Tools</span></button>
+</div></nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtPace(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ":" + pad2(sec % 60); }
+  function paceSec(str) { var m = /(\d+):(\d\d)/.exec(str); return m ? (+m[1]) * 60 + (+m[2]) : null; }
+  function kmh(sec) { return (Math.round((3600 / sec) * 10) / 10).toFixed(1); }
+  function tread(sec) { return kmh(sec) + " km/h at 1%"; }
+  function fmtClock(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ":" + pad2(sec % 60); }
+  function parseTimeStr(str) {
+    var t = String(str || "").trim().replace(/\s/g, "");
+    var m = /^(\d{1,3})[:.,'](\d{2})$/.exec(t);
+    if (!m) { m = /^(\d{1,3})(\d{2})$/.exec(t); }
+    if (!m) { return null; }
+    if (parseInt(m[2], 10) > 59) { return null; }
+    var s = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    return (s >= 720 && s <= 3600) ? s : null;
+  }
+  function normPace(str) {
+    var t = String(str || "").trim().replace(/\s/g, "");
+    if (!t) { return null; }
+    var m = /^(\d{1,2})[:.,'](\d{2})$/.exec(t);
+    if (!m) { m = /^(\d)(\d{2})$/.exec(t); }
+    if (!m) { return t; }
+    if (parseInt(m[2], 10) > 59) { return t; }
+    return parseInt(m[1], 10) + ":" + m[2];
+  }
+  function esc(t) {
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function parseISO(s) {
+    var p = String(s).split("-");
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function dayDiff(a, b) { return Math.round((startOfDay(a) - startOfDay(b)) / 86400000); }
+  function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function isoOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var DOWS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function fmtDay(d) { return d.getDate() + " " + MON[d.getMonth()]; }
+
+  var nowAttr = document.documentElement.getAttribute("data-now");
+  var NOW = startOfDay(nowAttr ? parseISO(nowAttr) : new Date());
+
+  function pctMax(tMin) {
+    return 0.8 + 0.1894393 * Math.exp(-0.012778 * tMin) + 0.2989558 * Math.exp(-0.1932605 * tMin);
+  }
+  function vo2AtVel(v) {
+    return -4.60 + 0.182258 * v + 0.000104 * v * v;
+  }
+  function velForVo2(x) {
+    var a = 0.000104, b = 0.182258, c = -(4.60 + x);
+    return (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+  }
+  function vdotFromRace(distM, tSec) {
+    var tMin = tSec / 60;
+    return vo2AtVel(distM / tMin) / pctMax(tMin);
+  }
+  function paceSecForFrac(vdot, f) { return 60000 / velForVo2(f * vdot); }
+  function tPaceSec(vdot) { return paceSecForFrac(vdot, 0.88); }
+  function iPaceSec(vdot) { return paceSecForFrac(vdot, 0.975); }
+  function ePaceRange(vdot) { return [paceSecForFrac(vdot, 0.74), paceSecForFrac(vdot, 0.62)]; }
+  function vdotFromTPace(tSec) {
+    var lo = 25, hi = 75, mid, i;
+    for (i = 0; i < 48; i++) {
+      mid = (lo + hi) / 2;
+      if (tPaceSec(mid) > tSec) { lo = mid; } else { hi = mid; }
+    }
+    return (lo + hi) / 2;
+  }
+  function race5kSecFromVdot(vdot) {
+    var lo = 780, hi = 3300, mid, i;
+    for (i = 0; i < 48; i++) {
+      mid = (lo + hi) / 2;
+      if (vdotFromRace(5000, mid) > vdot) { lo = mid; } else { hi = mid; }
+    }
+    return (lo + hi) / 2;
+  }
+
+  var ANCHOR_DEFAULTS = { A: 271, B: 269, C: 266, D: 263 };
+  var ANCHOR_META = {
+    A: { name: "Weeks 1 to 4", scope: "20 Jul to 16 Aug", src: "off your Garmin threshold of 4:33, Jul 2026" },
+    B: { name: "Weeks 5 to 8", scope: "17 Aug to 13 Sep", src: "estimated, log a race in Tools and it moves" },
+    C: { name: "Weeks 9 to 12", scope: "14 Sep to 11 Oct", src: "estimated, log a race in Tools and it moves" },
+    D: { name: "Weeks 13 to 15", scope: "12 Oct to 1 Nov", src: "estimated, log a race in Tools and it moves" }
+  };
+  var ANCH_KEY = "kenSub20.anchors.v1";
+  function loadAnchors() {
+    try {
+      var raw = window.localStorage.getItem(ANCH_KEY);
+      var d = raw ? JSON.parse(raw) : null;
+      if (d && typeof d === "object") { return { A: d.A || null, B: d.B || null, C: d.C || null, D: d.D || null, meta: d.meta || {} }; }
+    } catch (err) {  }
+    return { A: null, B: null, C: null, D: null, meta: {} };
+  }
+  function saveAnchors() {
+    try { window.localStorage.setItem(ANCH_KEY, JSON.stringify(anchors)); }
+    catch (err) {  }
+  }
+  var anchors = loadAnchors();
+  function anchorSec(seg) { return anchors[seg] != null ? anchors[seg] : ANCHOR_DEFAULTS[seg]; }
+  function anchorIsMeasured(seg) { return anchors[seg] != null; }
+  function currentSeg() {
+    if (NOW < parseISO("2026-08-17")) { return "A"; }
+    if (NOW < parseISO("2026-09-14")) { return "B"; }
+    if (NOW < parseISO("2026-10-12")) { return "C"; }
+    return "D";
+  }
+
+  var LOGS_KEY = "kenSub20.logs.v1";
+  function loadLogs() {
+    try {
+      var raw = window.localStorage.getItem(LOGS_KEY);
+      var d = raw ? JSON.parse(raw) : null;
+      if (d && typeof d === "object" && d.days) { return { days: d.days }; }
+    } catch (err) {  }
+    return { days: {} };
+  }
+  function saveLogs() {
+    try { window.localStorage.setItem(LOGS_KEY, JSON.stringify(LOGS)); }
+    catch (err) {  }
+  }
+  var LOGS = loadLogs();
+  function logFor(iso) { return LOGS.days[iso] || null; }
+  function sRPE(l) { return (l && l.min > 0 && l.rpe > 0) ? l.min * l.rpe : 0; }
+
+  var STR_KEY = "kenSub20.strength.v1";
+  function loadStrength() {
+    try {
+      var raw = window.localStorage.getItem(STR_KEY);
+      var d = raw ? JSON.parse(raw) : null;
+      if (d && typeof d === "object") { return d; }
+    } catch (err) {  }
+    return {};
+  }
+  function saveStrength() {
+    try { window.localStorage.setItem(STR_KEY, JSON.stringify(STRENGTH)); }
+    catch (err) {  }
+  }
+  var STRENGTH = loadStrength();
+  function strGet(k) { return STRENGTH[k] || { over: {}, log: {}, extra: [], hidden: [] }; }
+  function strEnsure(k) {
+    if (!STRENGTH[k]) { STRENGTH[k] = { over: {}, log: {}, extra: [], hidden: [] }; }
+    var s = STRENGTH[k];
+    if (!s.over) { s.over = {}; }
+    if (!s.log) { s.log = {}; }
+    if (!s.extra) { s.extra = []; }
+    if (!s.hidden) { s.hidden = []; }
+    return s;
+  }
+
+  var UI_KEY = "kenSub20.ui.v1";
+  function loadTab() {
+    try { var t = window.localStorage.getItem(UI_KEY); if (t) { return t; } } catch (err) { }
+    return "today";
+  }
+  var ACTIVE_TAB = loadTab();
+  function saveTab() { try { window.localStorage.setItem(UI_KEY, ACTIVE_TAB); } catch (err) { } }
+
+  var PLAN_START = "2026-07-20";
+  var PLAN_END = "2026-09-05";
+  var HYROX_DAY = "2026-10-29";
+  var HALF_DAY = "2027-03-14";
+
+  var EVENTS = [
+    { date: "2026-10-29", label: "HYROX Open" },
+    { date: "2027-03-14", label: "Bath Half" }
+  ];
+
+  function inHalf() { return NOW > parseISO("2026-11-01"); }
+  function isHalfPhase(ph) { return ["04", "05", "06", "07"].indexOf(ph.ix) >= 0; }
+
+  function keyTag(text) {
+    if (/^Easy/.test(text)) { return "easy"; }
+    if (/HYROX/.test(text)) { return "cross"; }
+    return "key";
+  }
+
+  var STR_UPPER = {
+    label: "Upper day, press and pull plus trunk",
+    ex: [
+      ["Bench press, barbell or DB", "MAIN", "horizontal press, whole-body tension"],
+      ["Weighted pull-up or lat pulldown", "4 x 6, RPE 8", "vertical pull for posture and arm drive"],
+      ["Standing overhead press", "3 x 5 to 6, RPE 8", "vertical press, osteogenic axial load"],
+      ["Single-arm DB row", "3 x 8 to 10 per side", "horizontal pull with anti-rotation"],
+      ["Pallof press", "3 x 10 to 12 per side", "anti-rotation core"],
+      ["Dead bug", "3 x 8 to 10 per side", "anti-extension core"]
+    ],
+    finisher: "Optional finisher, face pulls or curls 2 x 12 to 15 if time allows"
+  };
+  var STR_LOWER = {
+    label: "Lower day, squat, hinge, calf and core",
+    ex: [
+      ["Back squat or trap-bar deadlift", "MAIN", "key maximal-strength lift, fast intentional concentric"],
+      ["Jump squat, light", "EXPLOSIVE", "RFD stimulus, emphasise the jump not the landing"],
+      ["Bulgarian split squat, DB", "3 x 6 to 8 per leg, RPE 8", "unilateral strength, limb symmetry"],
+      ["Romanian deadlift", "3 x 8, RPE 7 to 8", "posterior chain and hip hinge"],
+      ["Nordic hamstring curl, or lying leg curl", "3 x 4 to 6", "eccentric hamstring insurance"],
+      ["Seated calf raise, soleus", "4 x 8 to 12, RPE 8", "soleus, tibia and Achilles resilience"],
+      ["Standing calf raise, gastrocnemius", "3 x 10 to 12, hold the last set", "gastrocnemius and tendon stiffness"],
+      ["Side plank with top-leg raise, or bird dog", "2 to 3 x 30 to 40s", "anti-lateral-flexion, pelvis stability"]
+    ]
+  };
+
+  var BLOCKS = {
+    adapt:    { name: "Anatomical adaptation", main: "3 x 8 at 70 to 75%, RPE 7", jump: "3 x 3 light" },
+    strength: { name: "Strength build", main: "4 x 5 at 80 to 85%, RPE 8", jump: "4 x 3" },
+    power:    { name: "Max strength and power", main: "4 to 5 x 3 to 4 at 85 to 90%, RPE 8 to 9", jump: "4 to 5 x 3, fast" },
+    deload:   { name: "Deload and taper", main: "2 x 3 at 80%, low volume", jump: "minimal" }
+  };
+
+  function crossZ2(total) {
+    var bike = total * 6 / 10, ski = total * 2 / 10, row = total * 2 / 10;
+    return "Zone 2 mix, " + bike + " min Wattbike, " + ski + " min ski erg, " + row + " min row, easy aerobic";
+  }
+
+  function fixNote(s) {
+    if (!s) { return s; }
+    return s
+      .replace(/Threshold Tuesday and Friday/g, "Threshold Monday and Thursday")
+      .replace(/Tuesday and Friday/g, "Monday and Thursday")
+      .replace(/Sunday brick/g, "Wednesday long day")
+      .replace(/Sunday long/g, "Wednesday long day")
+      .replace(/Sunday adds/g, "Wednesday adds")
+      .replace(/Sunday keeps/g, "Wednesday keeps")
+      .replace(/on Sunday/g, "on Wednesday")
+      .replace(/\bTuesday\b/g, "Monday")
+      .replace(/\bFriday\b/g, "Thursday")
+      .replace(/\bSunday\b/g, "Wednesday");
+  }
+
+  function bikeBlocks(mins) {
+    var reps = mins <= 16 ? 2 : (mins <= 30 ? 3 : 4);
+    var per = Math.max(4, Math.round(mins / reps));
+    return reps + " x " + per + " min";
+  }
+
+  function buildWeek(label, start, range, seg, spec) {
+    var note = fixNote(spec.note);
+    var isSharp = /Race sharpener|goal pace|goal 5K/.test(spec.k2 || "");
+
+    if (spec.taper) {
+      var tMon = { dow: "Mon", tag: "easy", text: "Run club easy, 25 to 30 min relaxed with the group plus 4 strides. Social pace, stay fresh for Saturday" };
+      var tTue = { dow: "Tue", tag: "rest", text: "Rest, or 20 min easy spin and mobility" };
+      var tWed = { dow: "Wed", tag: "easy", text: "Easy 25 min plus 4 strides, nothing hard" };
+      var tThu = { dow: "Thu", tag: "easy", text: spec.thu || "Easy 25 min plus 4 x 150m relaxed and fast, 2 days out" };
+      var tFri = { dow: "Fri", tag: "rest", text: "Rest, or 15 min easy shakeout plus 3 strides" };
+      var tSat = spec.sat
+        ? { dow: "Sat", tag: spec.sat.tag, text: spec.sat.text }
+        : { dow: "Sat", tag: "easy", text: "Easy 30 min, relaxed" };
+      var tSun = { dow: "Sun", tag: "easy", text: "Easy 30 min spin or gentle jog, recovery after the race" };
+      return { label: label, start: start, range: range, km: spec.km, bike: spec.bike,
+               tat: 0, tatX: 0, note: note, days: [tMon, tTue, tWed, tThu, tFri, tSat, tSun] };
+    }
+
+    var runThr = 53;
+
+    var mon = { dow: "Mon", tag: "key", key: 1,
+      text: "Run club, 7km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. The week's threshold volume run",
+      tok: { seg: seg, dt: (spec.dt1 != null ? spec.dt1 : 0) } };
+
+    var tue = { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label };
+
+    var wed = { dow: "Wed", tag: "long",
+      text: spec.sunText ? spec.sunText : ("Long " + crossZ2(Number(spec.sun || "60") + 20)) };
+
+    var thu = spec.gate
+      ? { dow: "Thu", tag: "key", key: 2, text: spec.gate }
+      : { dow: "Thu", tag: "key", key: 2,
+          text: "5km continuous at @T threshold, steady and controlled just under 178, finish able to do one more km. Then plyos, 2 x 10 pogo hops and 2 x 5 broad jumps, land soft and quiet",
+          tok: { seg: seg, dt: (spec.dt2 != null ? spec.dt2 : 0) } };
+
+    var eFri = spec.easy ? spec.easy[0] : 0;
+    var eSat = spec.easy ? spec.easy[1] : 0;
+
+    var fri = { dow: "Fri", tag: "easy",
+      text: eFri
+        ? ("Easy " + eFri + " km at 5:30 to 6:00, fully relaxed. Aerobic volume underneath the threshold work. Easy means easy, if it drifts under 5:20 you have turned base into a third hard day")
+        : "Easy 30 to 35 min, fully relaxed. Gentle jog or spin, recovery between the threshold runs and the weekend hybrid" };
+
+    var sat;
+    if (spec.sat) {
+      sat = { dow: "Sat", tag: spec.sat.tag, text: spec.sat.text };
+    } else if (spec.satBike) {
+      sat = { dow: "Sat", tag: "cross", text: spec.satBike };
+    } else if (eSat) {
+      sat = { dow: "Sat", tag: "easy", body: "lower",
+        text: "Easy " + eSat + " km at 5:30 to 6:00, then the lower lift. Base, not a session" };
+    } else {
+      sat = { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label };
+    }
+
+    var sun;
+    if (isSharp) {
+      sun = { dow: "Sun", tag: "key", key: 3, text: spec.k2,
+              tok: (spec.dt2 != null ? { seg: seg, dt: spec.dt2 } : null) };
+    } else {
+      sun = { dow: "Sun", tag: "hybrid",
+        text: "45 min hybrid training. HYROX-style circuit, 3 to 4 rounds of sled push and pull 20m, wall balls x 15 to 20, sandbag lunges 20m, farmers carry 40m, with 400 to 500m row or ski erg between rounds. Moderate to hard, builds strength endurance for the sub-1:15" };
+    }
+
+    var km = (spec.km != null ? spec.km : 12) + eFri + eSat;
+
+    return { label: label, start: start, range: range, km: km, bike: spec.bike,
+             tat: runThr, tatX: 0, note: note, days: [mon, tue, wed, thu, fri, sat, sun] };
+  }
+
+  var PHASES = [
+    {
+      ix: "01", short: "Block 1", name: "Threshold and HYROX, weeks 1 to 15", dates: "20 Jul to 1 Nov", coral: true, easyPace: "5:20 to 5:50 /km",
+      focus: "Fifteen weeks, 20 July to the HYROX Open on 29 October. Monday is 7 km continuous at threshold and the whole of your running quality. Wednesday is the long run, held between 16 km and 20, and its only job is distance. Tuesday upper, Thursday Novi, Friday the long Wattbike out to 2 hours, Saturday lower, Sunday Novi. No doubles, one job per day, and every fixture where you want it. Weekly running goes 23, 24, 25, 17, 25, 26, 27, 18, 26, 27, 27, 18, 27. The pace steps down every four weeks and where it ends up is where it ends up. Log a run in Tools whenever Monday starts feeling comfortably easy and the whole ladder moves with you rather than ahead of you. Week 14 sharpens, Monday goes from a continuous run to 6 x 1km at race rhythm and the long run halves. Week 15 is race week, no lifting, no long run, no bike. Sub-1:15 needs 8 x 1km around 4:40 with tidy stations, and off where your threshold will be by then those splits should be repeatable rather than heroic, which means the race is won in the roxzone and on the first sled rather than on the run. HYROX is the one of the two that is genuinely in reach. Three disciplines. Monday follows Novi so it stays sub-threshold and you finish it able to run one more. Wednesday stays at 5:20 to 5:50 no matter how good the legs feel. And both classes stay at RPE 7. The long run opens at 16 rather than climbing to it, so weeks 1 to 3 are the whole risk of this block and the shin gets watched every one of them, and again at week 6.",
+      weeks: [
+        { label: "Week 1", start: "2026-07-20", range: "20 to 26 Jul", km: 23, bike: 60, tat: 30, tatX: 0, note: "The program starts. Monday is 7 km continuous at threshold and the whole of your running quality. Wednesday is the long run and its only job is distance. Tuesday upper, Thursday Novi, Friday the long Wattbike, Saturday lower, Sunday Novi. No doubles, one job per day. Twenty-three km of running in the week, and the bike carries everything else.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "A", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 16 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 60 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 2", start: "2026-07-27", range: "27 Jul to 2 Aug", km: 24, bike: 75, tat: 30, tatX: 0, note: "Twenty-four. Your longest run lately was 7 km, and week 1 opens at 16, so the first three weeks are the ones to be honest about. Bone adapts slower than lungs and that gap is what December 2025 was.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "A", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 17 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 75 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 3", start: "2026-08-03", range: "3 to 9 Aug", km: 25, bike: 90, tat: 30, tatX: 0, note: "Twenty-five. That is the jump done, and from here it climbs a kilometre at a time.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "A", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 18 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 90 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 4", start: "2026-08-10", range: "10 to 16 Aug", km: 17, bike: 60, tat: 22, tatX: 0, note: "Cut-back, the first of four. It stays a cut-back however good you feel.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 5 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "A", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 12 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 60 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 5", start: "2026-08-17", range: "17 to 23 Aug", km: 25, bike: 90, tat: 30, tatX: 0, note: "The pace steps to the second rung.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "B", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 18 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 90 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 6", start: "2026-08-24", range: "24 to 30 Aug", km: 26, bike: 100, tat: 30, tatX: 0, note: "Nineteen on Wednesday, longer than anything since December 2025. Tender along the bone rather than sore in the calf means hold flat, not push on.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "B", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 19 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 100 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 7", start: "2026-08-31", range: "31 Aug to 6 Sep", km: 27, bike: 110, tat: 30, tatX: 0, note: "Twenty-seven km and 20 on Wednesday.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "B", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 20 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 110 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 8", start: "2026-09-07", range: "7 to 13 Sep", km: 18, bike: 60, tat: 22, tatX: 0, note: "Cut-back. Halfway to HYROX.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 5 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "B", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 13 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 60 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 9", start: "2026-09-14", range: "14 to 20 Sep", km: 26, bike: 110, tat: 30, tatX: 0, note: "Third rung. If Monday has started feeling comfortably easy, log a run in Tools and the whole ladder moves with you.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "C", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 19 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 110 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 10", start: "2026-09-21", range: "21 to 27 Sep", km: 27, bike: 115, tat: 30, tatX: 0, note: "Twenty-seven km.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "C", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 20 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 115 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 11", start: "2026-09-28", range: "28 Sep to 4 Oct", km: 27, bike: 120, tat: 30, tatX: 0, note: "Twenty-seven km and peak bike at 2 hours.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "C", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 20 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 120 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 12", start: "2026-10-05", range: "5 to 11 Oct", km: 18, bike: 70, tat: 22, tatX: 0, note: "Cut-back. Three weeks to HYROX.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 5 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "C", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 13 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 70 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 13", start: "2026-10-12", range: "12 to 18 Oct", km: 27, bike: 110, tat: 30, tatX: 0, note: "Last rung and peak week at 27 km. Monday should still finish could-do-one-more. If it does not, the pace is ahead of you and the fix is to slow down, not push through.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at @T threshold. Social but honest, hold just under 178 and finish could-do-one-more. It comes the morning after Novi, which is exactly why it stays sub-threshold and never becomes a race", tok: { seg: "D", dt: 0 } },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 20 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 110 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 14", start: "2026-10-19", range: "19 to 25 Oct", km: 18, bike: 60, tat: 26, tatX: 0, note: "HYROX sharpen. Volume down a third, Monday goes from a continuous run to reps at race rhythm, the long run halves to 10. Nothing here builds fitness, it sharpens what is already there.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Threshold sharpener: 6 x 1km at 4:35 (75s jog), about 8 km. Shorter and sharper than the continuous run, race rhythm rather than volume" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 10 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 60 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 6, dial it down. Four days out, so this one is movement quality rather than a session" }
+        ] },
+        { label: "Week 15", start: "2026-10-26", range: "26 Oct to 1 Nov", km: 13, bike: 20, tat: 8, tatX: 0, note: "HYROX race week. No lifting, no long run, no bike. The work was done weeks ago and the only job now is arriving fresh.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Primer, 4 x 800m at 4:35 with 2 min jog, about 5 km. Rhythm only, nothing more" },
+          { dow: "Tue", tag: "rest", text: "Rest, or 15 min mobility. No lifting this week" },
+          { dow: "Wed", tag: "easy", text: "Easy 5 km plus 4 strides, fully relaxed. Carbs from today, kit and shoes laid out tonight, race is tomorrow" },
+          { dow: "Thu", tag: "attempt", text: "HYROX OPEN, sub-1:15. Run the 1km splits at 4:35 to 4:45, controlled, never race them. Hold back ten percent on the first sled, that is where people blow up. Wall balls in unbroken sets, fast roxzone transitions. Aim about 37 to 38 min running and 35 to 37 min on stations and transitions. Negative-split the back half if the legs are there" },
+          { dow: "Fri", tag: "rest", text: "Rest. You raced yesterday. Eat, sleep, do nothing" },
+          { dow: "Sat", tag: "easy", text: "Easy 3 km, fully relaxed, or rest. Walk if the legs are wrecked" },
+          { dow: "Sun", tag: "rest", text: "Rest, or a gentle 20 min spin and mobility. Block done" }
+        ] }
+      ]
+    },
+    {
+      ix: "04", short: "Reset", name: "Reset week", dates: "2 to 8 Nov", easyPace: "5:20 to 5:50 /km",
+      focus: "One full week off the gas after HYROX. No running load worth the name, no lifting, no Novi, nothing to prove. Fifteen weeks and a race leave more residue than they feel like they do, and the week you give up here is the cheapest week in the whole program. If anything spoke during the Open, this is the week to get it looked at rather than the week to train through it.",
+      weeks: [
+        { label: "Reset", start: "2026-11-02", range: "2 to 8 Nov", km: 5, bike: 90, tat: 0, tatX: 0, note: "Full reset. Nothing is lost in seven easy days.", days: [
+          { dow: "Mon", tag: "rest", text: "Rest. Walk if you want to move" },
+          { dow: "Tue", tag: "rest", text: "Rest. If anything is still sore, book it in now rather than in December" },
+          { dow: "Wed", tag: "cross", text: "Easy Wattbike 30 min Zone 2, flush the legs" },
+          { dow: "Thu", tag: "rest", text: "Rest, or 15 min mobility and calf work" },
+          { dow: "Fri", tag: "cross", text: "Easy Wattbike 30 min Zone 2 plus 15 min mobility" },
+          { dow: "Sat", tag: "easy", text: "Optional easy 5 km, only if the legs want it. Skipping it costs nothing" },
+          { dow: "Sun", tag: "cross", text: "Easy Wattbike 30 min Zone 2. Back to it tomorrow" }
+        ] }
+      ]
+    },
+    {
+      ix: "05", short: "Block 2", name: "Threshold and Bath, weeks 1 to 18", dates: "9 Nov to 14 Mar", coral: true, easyPace: "5:20 to 5:50 /km",
+      focus: "Eighteen weeks to Bath. The long run picks up at 16 km and grows to 20, the bike holds at 2 hours, and weekly running peaks at 27. From week 11 the long run finishes with 5 km at 4:16, which is half marathon pace on tired legs and the single most specific session in the plan. Weeks 17 and 18 taper. Twenty is the ceiling you asked for and it is worth being straight about what it buys. Race day is 21.1 km, so Bath will be the longest run you have done rather than a kilometre inside one you have already banked. The four Wednesdays that finish with 5 km at 4:16 are what carry that gap, because 20 km with a hard last third asks more of you than 28 km jogged. You will arrive able to finish it properly rather than survive it, which is not where you were in July, but the last kilometre will be new ground and it should be run like it. The pace ladder ends where it ends. I am not going to write a number on the race card, because you have built a week around a new job, a shin that broke, classes you enjoy and a bike you are not giving up, and that week produces the time it produces. What it also produces is thirty-four weeks of Mondays and Wednesdays you actually did, which is the thing that makes next year better than this one. The honest measure of this block is how many of them got done between Babcock shifts and dark December mornings. Nine out of ten is an excellent winter.",
+      weeks: [
+        { label: "Week 1", start: "2026-11-09", range: "9 to 15 Nov", km: 23, bike: 60, tat: 30, tatX: 0, note: "Re-entry after the reset. Same week, and the pace picks up where block one left it.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:20 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 16 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 60 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 2", start: "2026-11-16", range: "16 to 22 Nov", km: 24, bike: 75, tat: 30, tatX: 0, note: "Twenty-four km.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:20 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 17 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 75 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 3", start: "2026-11-23", range: "23 to 29 Nov", km: 25, bike: 90, tat: 30, tatX: 0, note: "Twenty-five.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:20 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 18 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 90 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 4", start: "2026-11-30", range: "30 Nov to 6 Dec", km: 17, bike: 60, tat: 22, tatX: 0, note: "Cut-back.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 5 km continuous at 4:20 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 12 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 60 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 5", start: "2026-12-07", range: "7 to 13 Dec", km: 25, bike: 100, tat: 30, tatX: 0, note: "The pace steps to 4:18.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:18 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 18 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 100 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 6", start: "2026-12-14", range: "14 to 20 Dec", km: 26, bike: 105, tat: 30, tatX: 0, note: "Dark mornings and a shift pattern. Getting Monday and Wednesday done is the win this month, not how they felt.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:18 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 19 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 105 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 7", start: "2026-12-21", range: "21 to 27 Dec", km: 18, bike: 60, tat: 22, tatX: 0, note: "Christmas. Hold it down, no heroics, no guilt.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 5 km continuous at 4:18 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 13 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 60 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 8", start: "2026-12-28", range: "28 Dec to 3 Jan", km: 26, bike: 110, tat: 30, tatX: 0, note: "Twenty-six km.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:16 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 19 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 110 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 9", start: "2027-01-04", range: "4 to 10 Jan", km: 27, bike: 115, tat: 30, tatX: 0, note: "Twenty-seven, and 20 on Wednesday.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:16 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 20 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 115 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 10", start: "2027-01-11", range: "11 to 17 Jan", km: 18, bike: 70, tat: 22, tatX: 0, note: "Cut-back.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 5 km continuous at 4:16 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 13 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 70 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 11", start: "2027-01-18", range: "18 to 24 Jan", km: 27, bike: 120, tat: 30, tatX: 0, note: "The pace steps to 4:14 and the long run starts finishing at half marathon pace. Five kilometres at 4:16 after fifteen easy is the most specific thing in the plan.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:14 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 20 km. First 15 km easy at 5:20 to 5:50, then the last 5 km at 4:16, controlled. Half marathon pace on tired legs, which is the only thing that rehearses the back half of Bath" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 120 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 12", start: "2027-01-25", range: "25 to 31 Jan", km: 27, bike: 120, tat: 30, tatX: 0, note: "Twenty-seven km.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:14 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 20 km. First 15 km easy at 5:20 to 5:50, then the last 5 km at 4:16, controlled. Half marathon pace on tired legs, which is the only thing that rehearses the back half of Bath" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 120 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 13", start: "2027-02-01", range: "1 to 7 Feb", km: 19, bike: 75, tat: 22, tatX: 0, note: "Cut-back. Six weeks to Bath.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 5 km continuous at 4:14 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 14 km easy at 5:20 to 5:50. Nothing in it but distance. This is the session that makes the half marathon, everything else is arranged around it" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 75 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 14", start: "2027-02-08", range: "8 to 14 Feb", km: 27, bike: 120, tat: 30, tatX: 0, note: "Twenty-seven km, 20 on Wednesday. Gel at 10 km and 17 km, exactly as you will on race day.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:13 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 20 km. First 15 km easy at 5:20 to 5:50, then the last 5 km at 4:16, controlled. Half marathon pace on tired legs, which is the only thing that rehearses the back half of Bath" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 120 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 15", start: "2027-02-15", range: "15 to 21 Feb", km: 27, bike: 120, tat: 30, tatX: 0, note: "Peak. Twenty again with 5 km at 4:16 to finish. If that comes off, you know what you have.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:13 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 20 km. First 15 km easy at 5:20 to 5:50, then the last 5 km at 4:16, controlled. Half marathon pace on tired legs, which is the only thing that rehearses the back half of Bath" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 120 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 16", start: "2027-02-22", range: "22 to 28 Feb", km: 22, bike: 90, tat: 30, tatX: 0, note: "Taper week one, 16 days out. Volume down 20 percent from the peak, the pace holds. The taper descends from here and does not go back up.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:12 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 15 km easy at 5:20 to 5:50. Volume comes off, nothing else changes. Last long one" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 90 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 17", start: "2027-03-01", range: "1 to 7 Mar", km: 17, bike: 60, tat: 30, tatX: 0, note: "Taper week two. Volume down 35 percent from the peak, the pace still holds. Legs should start feeling springy and slightly bored, which is exactly right. The mistake this week is filling the space.", days: [
+          { dow: "Mon", tag: "key", key: 1, text: "Run club, 7 km continuous at 4:12 threshold. Social but honest, hold just under 178 and finish could-do-one-more" },
+          { dow: "Tue", tag: "strength", body: "upper", text: STR_UPPER.label },
+          { dow: "Wed", tag: "long", text: "Long run 10 km easy at 5:20 to 5:50. Nine days out. It will feel short and that is the point" },
+          { dow: "Thu", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Two days after the long run and two days before the bike, which is the best spot it could have" },
+          { dow: "Fri", tag: "cross", text: "Wattbike, 75 min Zone 2 at 165 to 185 W. Conversational the whole way, no intervals and no efforts. The biggest single session of your week, and on two running days it is what keeps the aerobic engine honest without touching the tibia" },
+          { dow: "Sat", tag: "strength", body: "lower", text: STR_LOWER.label },
+          { dow: "Sun", tag: "hybrid", text: "Novi Studios, 45 min HYROX class. RPE 7, not RPE 9. Sunday taken to the floor costs you Monday, and Monday is the session" }
+        ] },
+        { label: "Week 18", start: "2027-03-08", range: "8 to 14 Mar", km: 18, bike: 0, tat: 8, tatX: 0, note: "Bath race week. No lifting, no long run, no bike. Road closures run 7:00am to 3:30pm, so park and ride or the train, and be at Royal Victoria Park early. Thirty-four weeks from a Garmin reading of 4:33 and a 7 km longest run.", days: [
+          { dow: "Mon", tag: "easy", text: "Easy 6 km plus 4 strides, fully relaxed. No threshold work this week, it is all in the bank" },
+          { dow: "Tue", tag: "rest", text: "Rest, or 15 min mobility. No lifting this week" },
+          { dow: "Wed", tag: "key", key: 1, text: "Primer, 4 x 800m at 4:12 with 2 min jog, about 5 km. Four days out, the last quality of the whole program. Rhythm only, stop while it still feels easy" },
+          { dow: "Thu", tag: "easy", text: "Easy 4 km, fully relaxed" },
+          { dow: "Fri", tag: "rest", text: "Rest. Carbs from today, kit and shoes already tested on the long runs" },
+          { dow: "Sat", tag: "primer", text: "Easy 20 min plus 3 strides. Off the legs the rest of the day" },
+          { dow: "Sun", tag: "attempt", text: "BATH HALF. Two laps of your own city. Start slower than feels right, the first mile is downhill and it will flatter you, so go through 5 km feeling like you are jogging. The out and back on Great Pulteney Street only comes on lap one. Gel at 8 km and 15 km. Take the rise up Pulteney Road on effort and give the seconds back on the descent. Run the number your Wednesdays earned rather than the one you wanted in July, and go and have a pint with Cool Runnings afterwards" }
+        ] }
+      ]
+    }
+
+  ];
+
+  var END = parseISO(HALF_DAY);
+
+  var FLAT = [];
+  PHASES.forEach(function (ph, pi) {
+    ph.weeks.forEach(function (wk, wi) { FLAT.push({ pi: pi, wi: wi, start: parseISO(wk.start), wk: wk }); });
+  });
+
+  function currentFlatIndex() {
+    var idx = 0, found = false;
+    for (var i = 0; i < FLAT.length; i++) {
+      if (FLAT[i].start <= NOW) { idx = i; found = true; }
+    }
+    return found ? idx : 0;
+  }
+  var CUR_FLAT = currentFlatIndex();
+  var CUR = { pi: FLAT[CUR_FLAT].pi, wi: FLAT[CUR_FLAT].wi, ph: PHASES[FLAT[CUR_FLAT].pi] };
+
+  var STORAGE_KEY = "kenSub20.progress.v1";
+  function loadProgress() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      var data = raw ? JSON.parse(raw) : null;
+      if (data && typeof data === "object" && data.done) { return { done: data.done }; }
+    } catch (err) {  }
+    return { done: {} };
+  }
+  function saveProgress() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }
+    catch (err) {  }
+  }
+  var progress = loadProgress();
+
+  var EDITS_KEY = "kenSub20.edits.v1";
+  function loadEdits() {
+    try {
+      var raw = window.localStorage.getItem(EDITS_KEY);
+      var data = raw ? JSON.parse(raw) : null;
+      if (data && typeof data === "object") { return data; }
+    } catch (err) {  }
+    return {};
+  }
+  function saveEdits() {
+    try { window.localStorage.setItem(EDITS_KEY, JSON.stringify(edits)); }
+    catch (err) {  }
+  }
+  var edits = loadEdits();
+  function editedText(k, fallback) {
+    return (edits[k] && edits[k].text != null) ? edits[k].text : fallback;
+  }
+  function editedMetric(k, mk, fallback) {
+    return (edits[k] && edits[k].metrics && edits[k].metrics[mk] != null) ? edits[k].metrics[mk] : fallback;
+  }
+
+  function dayKey(pi, wi, di) { return "p" + pi + "w" + wi + "d" + di; }
+
+  function totalDays() {
+    var t = 0;
+    PHASES.forEach(function (ph) { ph.weeks.forEach(function (wk) { t += wk.days.length; }); });
+    return t;
+  }
+  function doneCount() {
+    var c = 0;
+    for (var k in progress.done) { if (progress.done[k]) { c++; } }
+    return c;
+  }
+  function weekDone(pi, wi) {
+    var wk = PHASES[pi].weeks[wi], n = 0;
+    for (var di = 0; di < wk.days.length; di++) { if (progress.done[dayKey(pi, wi, di)]) { n++; } }
+    return n;
+  }
+
+  function adherenceToDate() {
+    var planned = 0, done = 0;
+    PHASES.forEach(function (ph, pi) {
+      ph.weeks.forEach(function (wk, wi) {
+        var start = parseISO(wk.start);
+        wk.days.forEach(function (d, di) {
+          var date = addDays(start, di);
+          if (date <= NOW && d.tag !== "rest") {
+            planned++;
+            if (progress.done[dayKey(pi, wi, di)]) { done++; }
+          }
+        });
+      });
+    });
+    return { planned: planned, done: done, pct: planned ? Math.round(done / planned * 100) : 0 };
+  }
+
+  function entriesOn(date) {
+    var out = [];
+    PHASES.forEach(function (ph, pi) {
+      ph.weeks.forEach(function (wk, wi) {
+        var start = parseISO(wk.start);
+        wk.days.forEach(function (d, di) {
+          if (sameDay(addDays(start, di), date)) { out.push({ pi: pi, wi: wi, di: di, day: d, start: start }); }
+        });
+      });
+    });
+    return out;
+  }
+
+  function sumLoads(fromDate, toDate) {
+    var s = 0;
+    for (var iso in LOGS.days) {
+      var d = parseISO(iso);
+      if (d >= fromDate && d <= toDate) { s += sRPE(LOGS.days[iso]); }
+    }
+    return s;
+  }
+  function loggedDaysCount() {
+    var c = 0; for (var iso in LOGS.days) { c++; } return c;
+  }
+  function acwr() {
+    var acute = sumLoads(addDays(NOW, -6), NOW);
+    var chronic = sumLoads(addDays(NOW, -27), NOW) / 4;
+    var span = 0;
+    for (var iso in LOGS.days) { if (parseISO(iso) >= addDays(NOW, -27)) { span++; } }
+    if (span < 8 || chronic < 60) { return { ready: false, days: span }; }
+    return { ready: true, ratio: acute / chronic, acute: Math.round(acute), chronic: Math.round(chronic) };
+  }
+  function latestPain(withinDays) {
+    var best = null;
+    for (var iso in LOGS.days) {
+      var l = LOGS.days[iso];
+      if (l && l.pain != null) {
+        var d = parseISO(iso);
+        if (dayDiff(NOW, d) <= withinDays && (!best || d > best.date)) { best = { date: d, pain: l.pain }; }
+      }
+    }
+    return best;
+  }
+
+  function weeklyLoads(n) {
+    var rows = [];
+    for (var i = 0; i < FLAT.length; i++) {
+      var f = FLAT[i];
+      if (f.start > NOW) { break; }
+      rows.push({ lab: shortWeekLab(f), v: sumLoads(f.start, addDays(f.start, 6)), hl: (i === CUR_FLAT) });
+    }
+    return rows.slice(-n);
+  }
+  function shortWeekLab(f) {
+    var wk = f.wk;
+    var m = /Week (\d+)/.exec(wk.label || "");
+    if (PHASES[f.pi].ix === "01" && m) { return "W" + m[1]; }
+    if (PHASES[f.pi].ix === "02" && m) { return "S" + m[1]; }
+    if (PHASES[f.pi].ix === "HX") { return wk.label === "Prep" ? "HP" : "HR"; }
+    return "RW";
+  }
+  function painSeries(nDays) {
+    var pts = [];
+    for (var i = nDays - 1; i >= 0; i--) {
+      var d = addDays(NOW, -i);
+      var l = logFor(isoOf(d));
+      pts.push({ lab: fmtDay(d), v: (l && l.pain != null) ? l.pain : null });
+    }
+    return pts;
+  }
+
+  function weekStats() {
+    var f = FLAT[CUR_FLAT], wk = f.wk;
+    var planned = 0, done = 0, keysP = 0, keysD = 0, strDays = 0;
+    wk.days.forEach(function (d, di) {
+      var isDone = progress.done[dayKey(f.pi, f.wi, di)] === true;
+      if (d.tag !== "rest") { planned++; if (isDone) { done++; } }
+      if (d.tag === "key") { keysP++; if (isDone) { keysD++; } }
+      if (d.tag === "strength") { strDays++; }
+    });
+    var tat = (wk.tat || 0) + (wk.tatX || 0);
+    var tBanked = keysP ? Math.round(tat * keysD / keysP) : 0;
+    var plannedMin = Math.round((wk.km || 0) * 6 + (wk.bike || 0) + strDays * 50);
+    var logged = 0, end = addDays(f.start, 6);
+    for (var iso in LOGS.days) {
+      var d2 = parseISO(iso);
+      if (d2 >= f.start && d2 <= end) { logged += (LOGS.days[iso].min || 0); }
+    }
+    return {
+      planned: planned, done: done,
+      sessPct: planned ? done / planned : 0,
+      tat: tat, tBanked: tBanked, tPct: tat ? tBanked / tat : 0,
+      plannedMin: plannedMin, logged: Math.round(logged),
+      minPct: plannedMin ? logged / plannedMin : 0
+    };
+  }
+
+  function svgBars(rows, opts) {
+    opts = opts || {};
+    var W = 320, H = 110, padX = 4, n = rows.length;
+    if (!n) { return '<div class="chart-cap">Nothing to chart yet.</div>'; }
+    var max = opts.max || 0;
+    rows.forEach(function (r) { max = Math.max(max, (r.v || 0) + (r.v2 || 0)); });
+    if (max <= 0) { max = 1; }
+    var bw = (W - padX * 2) / n;
+    var cBase = opts.color || "#4A7CFF", cTop = opts.color2 || "#30E0C4", cHl = opts.hl || "#F2F5FF";
+    var out = ['<svg class="chart" viewBox="0 0 ' + W + ' ' + (H + 15) + '" role="img" aria-label="' + esc(opts.aria || "bar chart") + '">'];
+    rows.forEach(function (r, i) {
+      var h1 = (r.v || 0) / max * (H - 8), h2 = (r.v2 || 0) / max * (H - 8);
+      var x = padX + i * bw + bw * 0.16, w = Math.max(2, bw * 0.68);
+      var y1 = H - h1;
+      out.push('<rect x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(0, h1).toFixed(1) + '" rx="2.5" fill="' + (r.hl ? cHl : cBase) + '" opacity="' + (r.hl ? "1" : "0.88") + '"></rect>');
+      if (h2 > 0) {
+        out.push('<rect x="' + x.toFixed(1) + '" y="' + (y1 - h2).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h2.toFixed(1) + '" rx="2.5" fill="' + cTop + '" opacity="0.92"></rect>');
+      }
+      if ((r.v || 0) + (r.v2 || 0) > 0 && n <= 16) {
+        out.push('<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y1 - h2 - 3).toFixed(1) + '" text-anchor="middle" font-size="6.5" fill="rgba(226,232,250,.6)" font-family="ui-monospace,monospace">' + Math.round((r.v || 0) + (r.v2 || 0)) + '</text>');
+      }
+      var showLab = n <= 9 || i % 2 === 0 || r.hl;
+      if (r.lab && showLab) {
+        out.push('<text x="' + (x + w / 2).toFixed(1) + '" y="' + (H + 11) + '" text-anchor="middle" font-size="6.5" fill="rgba(226,232,250,.4)" font-family="ui-monospace,monospace">' + esc(r.lab) + '</text>');
+      }
+    });
+    out.push('</svg>');
+    return out.join("");
+  }
+
+  function svgLine(pts, opts) {
+    opts = opts || {};
+    var W = 320, H = 100, padX = 6, n = pts.length;
+    if (!n) { return '<div class="chart-cap">Nothing to chart yet.</div>'; }
+    var ymax = opts.ymax || 0;
+    pts.forEach(function (p) { if (p.v != null) { ymax = Math.max(ymax, p.v); } });
+    if (ymax <= 0) { ymax = 1; }
+    var step = (W - padX * 2) / Math.max(1, n - 1);
+    function X(i) { return padX + i * step; }
+    function Y(v) { return H - (v / ymax) * (H - 12) - 2; }
+    var out = ['<svg class="chart" viewBox="0 0 ' + W + ' ' + (H + 15) + '" role="img" aria-label="' + esc(opts.aria || "line chart") + '">'];
+    if (opts.guides) {
+      opts.guides.forEach(function (g) {
+        out.push('<line x1="' + padX + '" y1="' + Y(g.v).toFixed(1) + '" x2="' + (W - padX) + '" y2="' + Y(g.v).toFixed(1) + '" stroke="' + g.color + '" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.7"></line>');
+        out.push('<text x="' + (W - padX) + '" y="' + (Y(g.v) - 2.5).toFixed(1) + '" text-anchor="end" font-size="6" fill="' + g.color + '" font-family="ui-monospace,monospace">' + esc(g.lab) + '</text>');
+      });
+    }
+    var seg = [];
+    pts.forEach(function (p, i) {
+      if (p.v == null) { return; }
+      seg.push(X(i).toFixed(1) + "," + Y(p.v).toFixed(1));
+    });
+    if (seg.length > 1) {
+      out.push('<polyline points="' + seg.join(" ") + '" fill="none" stroke="rgba(226,232,250,.4)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></polyline>');
+    }
+    pts.forEach(function (p, i) {
+      if (p.v == null) { return; }
+      out.push('<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="2.3" fill="' + (p.v >= 5 ? "#FF5470" : (p.v >= 3 ? "#FFB020" : "#30E0C4")) + '"></circle>');
+    });
+    var labEvery = Math.ceil(n / 5);
+    pts.forEach(function (p, i) {
+      if (i % labEvery === 0 || i === n - 1) {
+        out.push('<text x="' + X(i).toFixed(1) + '" y="' + (H + 11) + '" text-anchor="middle" font-size="6" fill="rgba(226,232,250,.4)" font-family="ui-monospace,monospace">' + esc(p.lab || "") + '</text>');
+      }
+    });
+    out.push('</svg>');
+    return out.join("");
+  }
+
+  var CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+  function resolveDayText(day) {
+    var txt = day.text;
+    if (day.tok) { txt = txt.replace(/@T/g, fmtPace(anchorSec(day.tok.seg) + day.tok.dt)); }
+    return txt;
+  }
+
+  function metricsFor(day, phase) {
+    var t = day.tag;
+    var rZ2 = "Z2, 148 to 156", rZ5 = "Z5, 173 to 185",
+        rZ45 = "Z4 to Z5, 164 to 185", rZ24 = "Z2 to Z4, 148 to 172",
+        rSubT = "Z3 to Z4, 160 to 170";
+    if (t === "strength") {
+      return day.body === "lower"
+        ? [["Focus", "squat, hinge, calf, core"], ["HR", "drifts Z2 to Z3, not a target"], ["Lift", "own day, well clear of Monday"]]
+        : [["Focus", "press, pull, trunk"], ["HR", "drifts Z2 to Z3, not a target"], ["Lift", "own day, legs stay fresh for Wednesday"]];
+    }
+    if (t === "hybrid" && (/Novi Studios/.test(day.text) || isHalfPhase(phase))) {
+      return [["HR", "Z3 to Z4, 150 to 172"], ["RPE", "7, never 9"], ["Effort", "strength endurance, leave something in it"]];
+    }
+    if (t === "cross" && /Long ride|Easy spin/.test(day.text)) {
+      var rm = /(\d+) min/.exec(day.text);
+      return [["Power", "165 to 185 W"], ["HR", "Z2, 140 to 155"], ["Fuel", rm && +rm[1] >= 100 ? "eat from 45 min, this is a long run in disguise" : "easy spin, nothing in it"]];
+    }
+    if (t === "rest") { return [["Effort", "full recovery"]]; }
+    if (t === "easy") { return [["Pace", phase.easyPace], ["HR", rZ2], ["Cadence", "175 to 180"]]; }
+    if (t === "long") {
+      if (/last 5 km at 4:30/.test(day.text)) {
+        return [["Easy pace", phase.easyPace], ["Finish", "4:30 /km"], ["Treadmill", tread(270)], ["Effort", "controlled, never a race, and abandon it if the legs are gone"]];
+      }
+      if (/Wattbike|HYROX|ski erg|\brow\b|sled/i.test(day.text)) {
+        return [["HR", "Z2, 140 to 155"], ["Effort", "long aerobic, low impact"]];
+      }
+      var lm = /at (4:\d\d)/.exec(day.text);
+      if (lm) { return [["Easy pace", phase.easyPace], ["Block pace", lm[1] + " /km"], ["HR", "Z2 easy, Z4 in the block"]]; }
+      return [["Pace", phase.easyPace], ["HR", rZ2], ["Effort", "conversational"]];
+    }
+    if (t === "hybrid") {
+      return [["HR", "Z3 to Z4, 150 to 172"], ["Effort", "strength endurance, moderate to hard"]];
+    }
+    if (t === "cross") {
+      var z3 = /Zone 3/i.test(day.text);
+      return [["HR", z3 ? "Z2 to Z3, 140 to 165" : "Z2, 140 to 155"],
+              ["Effort", z3 ? "endurance with tempo" : "steady aerobic, low impact"]];
+    }
+    if (t === "primer") { return [["HR", rZ24], ["Effort", "easy plus short race-pace surges"]]; }
+    if (t === "attempt") {
+      if (/HYROX/.test(day.text)) { return [["Run splits", "4:35 to 4:45 /km"], ["HR", rZ45], ["Effort", "hold back ten percent on the first sled"]]; }
+      if (/BATH HALF/.test(day.text)) { return [["Pace", "settle in and hold"], ["HR", "Z4, 168 to 176"], ["Effort", "go through 5 km feeling like you are jogging"]]; }
+      return [["Pace", "3:59 /km"], ["Treadmill", tread(239)], ["HR", rZ5], ["Effort", "even splits, drive from 4km"]];
+    }
+    if (t === "race" || t === "test") { return [["HR", rZ45], ["Effort", "even, hard finish"]]; }
+    if (t === "key") {
+      if (/Compromised running/.test(day.text)) {
+        var cm = /at (4:\d\d)/.exec(day.text);
+        return [["Run pace", cm ? cm[1] + " /km" : "race splits"]]
+          .concat(cm ? [["Treadmill", tread(paceSec(cm[1]))]] : [])
+          .concat([["HR", "Z4, drifting up each round"], ["Effort", "hold the pace as the legs go, that is the whole session"]]);
+      }
+      if (/continuous at (@T|\d:\d\d) threshold/.test(day.text)) {
+        var rm = /at (\d:\d\d) threshold/.exec(day.text);
+        var ps = day.tok ? Math.round(anchorSec(day.tok.seg) + day.tok.dt) : (rm ? paceSec(rm[1]) : null);
+        return [["Pace", fmtPace(ps) + " /km"], ["Treadmill", tread(ps)], ["HR", "just under 178"], ["RPE", "7, finish could-do-one-more"]];
+      }
+      if (/^Easy/.test(day.text)) {
+        return [["Pace", phase.easyPace], ["HR", rZ2], ["Cadence", "175 to 180"]];
+      }
+      if (/uphill/.test(day.text)) {
+        var thrHill = /threshold effort/.test(day.text);
+        return [["Effort", thrHill ? "threshold effort up, jog every descent" : "5K effort up, jog every descent"],
+                ["HR", thrHill ? "Z3 to Z4 on the reps" : "Z4 to Z5 on the reps"],
+                ["RPE", thrHill ? "7" : "8"]];
+      }
+      if (/^Medium-long/.test(day.text)) {
+        var mm = /at (\d:\d\d)/.exec(day.text);
+        return [["Block pace", mm ? mm[1] + " /km" : "as written"], ["HR", "Z2 easy, Z4 in the block"], ["Effort", "the long run of this plan, finish with something left"]];
+      }
+      if (/at 4:16/.test(day.text)) {
+        return [["Pace", "4:16 /km"], ["Treadmill", tread(256)], ["HR", "Z4, 166 to 174"], ["Effort", "half pace, comfortably hard, not a race"]];
+      }
+      if (/sharpener: [\d]+ x 1km at (\d:\d\d)/.test(day.text)) {
+        var sm = /at (\d:\d\d)/.exec(day.text);
+        return [["Pace", sm[1] + " /km"], ["Treadmill", tread(paceSec(sm[1]))], ["HR", "Z4 to Z5"], ["Effort", "race rhythm, smooth not desperate"]];
+      }
+      if (/^Primer, \d+ x 800m at (\d:\d\d)/.test(day.text)) {
+        var qm = /at (\d:\d\d)/.exec(day.text);
+        return [["Pace", qm[1] + " /km"], ["Treadmill", tread(paceSec(qm[1]))], ["HR", "Z4"], ["Effort", "rhythm only, stop while it feels easy"]];
+      }
+      if (/^Long run \d+ km with/.test(day.text)) {
+        var lm2 = /at (\d:\d\d)/.exec(day.text);
+        return [["Block pace", lm2 ? lm2[1] + " /km" : "threshold"]]
+          .concat(lm2 ? [["Treadmill", tread(paceSec(lm2[1]))]] : [])
+          .concat([["Easy pace", phase.easyPace], ["Effort", "easy either side, threshold in the middle, finish with something left"]]);
+      }
+      if (/^(Threshold|Sub-threshold|Steady|Sharpener|Primer)[:,]? /.test(day.text)) {
+        var pm = /at (\d:\d\d)/.exec(day.text);
+        var sub = /^(Sub-threshold|Steady)/.test(day.text);
+        var pv = day.tok ? fmtPace(anchorSec(day.tok.seg) + day.tok.dt) : (pm ? pm[1] : null);
+        var pvs = day.tok ? Math.round(anchorSec(day.tok.seg) + day.tok.dt) : (pm ? paceSec(pm[1]) : null);
+        return [["Pace", pv ? pv + " /km" : "on feel"]]
+          .concat(pvs ? [["Treadmill", tread(pvs)]] : [])
+          .concat([["HR", sub ? "Z3, 156 to 166" : "Z3 to Z4, 162 to 172"],
+                   ["RPE", sub ? "6 to 7" : "7, repeatable tomorrow"]]);
+      }
+      if (/Race sharpener|goal 5K pace|goal pace/.test(day.text)) {
+        return [["HR", rZ45], ["RPE", "8 to 9"], ["Effort", "goal pace, controlled, not a race"]];
+      }
+      return day.key === 1
+        ? [["HR", rSubT], ["RPE", "6 to 7"], ["Effort", "threshold, social but honest, could do one more"]]
+        : [["HR", rSubT], ["RPE", "7"], ["Effort", "threshold, controlled and continuous"]];
+    }
+    return [];
+  }
+  function metricsRow(day, phase, k) {
+    var m = metricsFor(day, phase);
+    if (!m.length) { return ""; }
+    var chips = m.map(function (x) {
+      var val = editedMetric(k, x[0], x[1]);
+      return '<span class="m"><span class="mk">' + esc(x[0]) + '</span>' +
+        '<span class="mv" contenteditable="true" data-edit="metric" data-day="' + k + '" data-mk="' + esc(x[0]) + '">' + esc(val) + '</span></span>';
+    }).join("");
+    return '<div class="d-metrics">' + chips + '</div>';
+  }
+
+  function strengthBlock(pi, wi) {
+    var note = (PHASES[pi].weeks[wi] || {}).note || "";
+    if (/[Cc]ut-back|[Tt]aper|Deload|Race week|Reset/.test(note)) { return BLOCKS.deload; }
+    if (PHASES[pi].ix === "01") {
+      if (wi <= 1) { return BLOCKS.adapt; }
+      if (wi <= 9) { return BLOCKS.strength; }
+      return BLOCKS.power;
+    }
+    if (PHASES[pi].ix === "05") { return wi <= 1 ? BLOCKS.adapt : BLOCKS.strength; }
+    if (PHASES[pi].ix === "06") { return BLOCKS.strength; }
+    return BLOCKS.deload;
+  }
+
+  function strRow(k, exId, name, scheme, actual) {
+    return '<li>' +
+      '<span class="se-n" contenteditable="true" data-edit="str-name" data-day="' + k + '" data-ex="' + exId + '">' + esc(name) + '</span>' +
+      '<span class="se-s" contenteditable="true" data-edit="str-scheme" data-day="' + k + '" data-ex="' + exId + '">' + esc(scheme) + '</span>' +
+      '<span class="se-log"><span class="se-lk">Lifted</span><span class="se-actual" contenteditable="true" data-edit="str-actual" data-day="' + k + '" data-ex="' + exId + '" data-ph="log sets, reps, weight">' + esc(actual) + '</span></span>' +
+      '<button class="se-x" data-remove-ex="' + exId + '" data-day="' + k + '" aria-label="Remove exercise">&times;</button>' +
+      '</li>';
+  }
+
+  function renderStrengthDetail(pi, wi, di, day) {
+    var sess = day.body === "lower" ? STR_LOWER : STR_UPPER;
+    var blk = strengthBlock(pi, wi);
+    var k = dayKey(pi, wi, di);
+    var st = strGet(k);
+    var hidden = st.hidden || [];
+    var rows = "";
+    sess.ex.forEach(function (e, i) {
+      var exId = "t" + i;
+      if (hidden.indexOf(exId) >= 0) { return; }
+      var defScheme = e[1] === "MAIN" ? blk.main : (e[1] === "EXPLOSIVE" ? blk.jump : e[1]);
+      var ov = st.over[exId] || {};
+      var name = ov.name != null ? ov.name : e[0];
+      var scheme = ov.scheme != null ? ov.scheme : defScheme;
+      var actual = st.log[exId] != null ? st.log[exId] : "";
+      rows += strRow(k, exId, name, scheme, actual);
+    });
+    (st.extra || []).forEach(function (ex, j) {
+      rows += strRow(k, "x" + j, ex.name || "", ex.scheme || "", ex.actual || "");
+    });
+    var fin = sess.finisher ? '<div class="str-fin">' + esc(sess.finisher) + '</div>' : "";
+    return '<details class="str-detail" data-key="str-' + k + '">' +
+      '<summary><span>View and log the ' + (day.body === "lower" ? "lower" : "upper") + ' session</span><span class="se-arrow">v</span></summary>' +
+      '<div class="str-block">Block: ' + esc(blk.name) + '. Main lift ' + esc(blk.main) + '</div>' +
+      '<ol class="str-list">' + rows + '</ol>' + fin +
+      '<button class="str-add" data-add-ex="' + k + '">+ Add exercise</button>' +
+      '<div class="str-hint">Tap a name, target, or the Lifted line to edit. Loads save per session.</div>' +
+      '</details>';
+  }
+
+  function renderDay(pi, wi, di, day, start) {
+    var date = addDays(start, di);
+    var k = dayKey(pi, wi, di);
+    var done = progress.done[k] === true;
+    var isToday = sameDay(date, NOW);
+    var tagLabel = day.tag === "key" ? "Key " + day.key
+      : day.tag === "long" ? "Long"
+      : day.tag === "race" ? "Race"
+      : day.tag === "test" ? "Test"
+      : day.tag === "attempt" ? "Attempt"
+      : day.tag === "strength" ? (day.body === "lower" ? "Strength, lower" : "Strength, upper")
+      : day.tag === "cross" ? "Cross-train"
+      : day.tag === "hybrid" ? "Hybrid"
+      : day.tag === "primer" ? "Primer"
+      : day.tag === "rest" ? "Rest" : "Easy";
+    return '<div class="day ' + day.tag + (done ? " done" : "") + (isToday ? " today" : "") + '">' +
+      '<div class="d-date">' + esc(day.dow) + '<br><span class="dn">' + esc(fmtDay(date)) + '</span></div>' +
+      '<div class="d-body"><div class="d-tags"><span class="tag ' + day.tag + '">' + esc(tagLabel) + '</span></div>' +
+        '<div class="d-text" contenteditable="true" data-edit="text" data-day="' + k + '">' + esc(editedText(k, resolveDayText(day))) + '</div>' +
+        (day.body ? renderStrengthDetail(pi, wi, di, day) : "") +
+        metricsRow(day, PHASES[pi], k) + '</div>' +
+      '<button class="d-check" data-day="' + k + '" aria-label="Mark ' + esc(day.dow) + ' done" aria-pressed="' + done + '">' + CHECK_SVG + '</button>' +
+    '</div>';
+  }
+
+  function renderWeek(pi, wi, wk) {
+    var start = parseISO(wk.start);
+    var isCur = (pi === CUR.pi && wi === CUR.wi);
+    var nDone = weekDone(pi, wi), nTotal = wk.days.length;
+    var rows = wk.days.map(function (d, di) { return renderDay(pi, wi, di, d, start); }).join("");
+    var label = wk.label || PHASES[pi].short;
+    return '<details class="week' + (isCur ? " current" : "") + '" data-key="' + dayKey(pi, wi, "x") + '"' + '>' +
+      '<summary>' +
+        '<div class="wk-main"><div class="wk-label">' + esc(label) +
+          (isCur ? ' <span class="wk-now">this week</span>' : "") + '</div>' +
+          '<div class="wk-range">' + esc(wk.range) + '</div></div>' +
+        '<div class="wk-right">' + (wk.km ? '<span class="wk-km">' + wk.km + ' km</span>' : "") +
+          (wk.bike ? '<span class="wk-bike">cross ' + wk.bike + ' min</span>' : "") +
+          '<span class="wk-prog">' + nDone + '/' + nTotal + ' done</span></div>' +
+        '<span class="wk-arrow">v</span>' +
+      '</summary>' +
+      '<div class="week-body">' + rows +
+        (wk.note ? '<details class="note-detail" data-key="note-' + pi + '-' + wi + '"' + '><summary><span>Notes</span><span class="se-arrow">v</span></summary><div class="note-body">' + esc(wk.note) + '</div></details>' : "") +
+      '</div></details>';
+  }
+
+  function schedule() {
+    return PHASES.map(function (ph, pi) {
+      var weeks = ph.weeks.map(function (wk, wi) { return renderWeek(pi, wi, wk); }).join("");
+      return phaseHeader(ph, pi) + weeks;
+    }).join("");
+  }
+
+  function heroCard() {
+    var total = totalDays(), done = doneCount();
+    var weeksLeft = Math.max(0, Math.ceil(dayDiff(END, NOW) / 7));
+    var seg = currentSeg();
+    return (
+      '<div class="hero">' +
+        '<div class="hero-top">' +
+          '<div class="target"><div class="tlabel">Ken Training Program</div>' +
+            '<div class="tbig"><em>' + esc(CUR.ph.short) + '</em></div></div>' +
+          '<div class="toattempt"><div class="n">' + (CUR.wi + 1) + '</div><div class="l">week of this block</div></div>' +
+        '</div>' +
+        '<div class="stat-row">' +
+          '<div class="stat"><div class="stat-k">Threshold</div><div class="stat-v">' + fmtPace(anchorSec(seg)) + '<small> /km</small></div></div>' +
+          '<div class="stat"><div class="stat-k">On the belt</div><div class="stat-v">' + kmh(anchorSec(seg)) + '<small> km/h</small></div></div>' +
+          '<div class="stat"><div class="stat-k">Logged</div><div class="stat-v">' + done + '<small> / ' + total + '</small></div></div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function phaseHeader(ph, pi) {
+    var isCur = (pi === CUR.pi);
+    var focus = ph.focus
+      ? '<details class="focus-detail" data-key="focus-' + pi + '"' + '>' +
+          '<summary><span>Phase focus</span><span class="se-arrow">v</span></summary>' +
+          '<div class="focus-body">' + esc(ph.focus) + '</div>' +
+        '</details>'
+      : "";
+    return '<div class="phase">' +
+      '<div class="phase-ix' + (ph.coral ? " coral" : "") + '">' + esc(ph.ix) + '</div>' +
+      '<div class="phase-text"><div class="phase-name">' + esc(ph.name) + '</div>' +
+        '<div class="phase-dates">' + esc(ph.dates) + '</div>' +
+        focus + '</div></div>';
+  }
+
+  function laneRow(lab, valHtml, pct, c1, c2, aria) {
+    var w = Math.max(0, Math.min(pct, 1)) * 100;
+    var fill = pct > 0.004
+      ? '<div class="lane-fill" style="width:' + w.toFixed(1) + '%;background:linear-gradient(90deg,' + c1 + ',' + c2 + ')"></div>'
+      : "";
+    return '<div class="lane-row">' +
+      '<div class="lane-head"><span class="lane-lab" style="color:' + c1 + '">' + esc(lab) + '</span><span class="lane-val">' + valHtml + '</span></div>' +
+      '<div class="lane" role="img" aria-label="' + esc(aria) + '">' + fill + '</div>' +
+      '</div>';
+  }
+
+  function lanesCard() {
+    var s = weekStats();
+    return '<div class="lanes-card"><div class="card-k"><span>This week</span></div>' +
+      laneRow("Sessions", s.done + '<small> /' + s.planned + '</small>', s.sessPct, "#4A7CFF", "#7FA0FF", "Sessions " + s.done + " of " + s.planned) +
+      laneRow("Threshold", s.tBanked + '<small> /' + s.tat + ' min</small>', s.tPct, "#FF6B4A", "#FF9E7F", "Threshold minutes " + s.tBanked + " of " + s.tat) +
+      laneRow("Logged", s.logged + '<small> /' + s.plannedMin + ' min</small>', s.minPct, "#30E0C4", "#8FF2DE", "Logged minutes " + s.logged + " of " + s.plannedMin) +
+      '<div class="lanes-cap">Lanes reset Monday. Threshold banked is estimated from ticked key runs, logged minutes from your session logs.</div>' +
+      '</div>';
+  }
+
+  function boneBanner() {
+    var lp = latestPain(3);
+    if (!lp) { return ""; }
+    if (lp.pain >= 5) {
+      return '<div class="banner red"><strong>Shin ' + lp.pain + '/10 logged ' + esc(fmtDay(lp.date)) + '.</strong> Stop running. Cross-train only, and get it reviewed before the next run.</div>';
+    }
+    if (lp.pain >= 3) {
+      return '<div class="banner amber"><strong>Shin ' + lp.pain + '/10 logged ' + esc(fmtDay(lp.date)) + '.</strong> Swap the next run for bike or ski. If it holds two more days, cut the week back.</div>';
+    }
+    return "";
+  }
+
+  function nextEventsHtml() {
+    var upcoming = EVENTS.map(function (e) {
+      return { d: dayDiff(parseISO(e.date), NOW), label: e.label };
+    }).filter(function (e) { return e.d >= 0; }).slice(0, 2);
+    if (!upcoming.length) { return ""; }
+    return '<div class="evts">' + upcoming.map(function (e, i) {
+      return '<div class="evt' + (i === 0 ? " hot" : "") + '"><div class="evt-n">' + e.d + '<small> days</small></div><div class="evt-l">' + esc(e.label) + '</div></div>';
+    }).join("") + '</div>';
+  }
+
+  function projectionCard() {
+    var rows = [
+      ["Now", "4:33", "Your Garmin threshold in July"],
+      ["HYROX, 29 Oct", "4:22", "15 weeks, long run 16 km to 20"],
+      ["Bath, 14 Mar", "4:12", "34 weeks all in, long run 16 km to 20"]
+    ];
+    return '<div class="card"><div class="card-k"><span>Where this goes</span><span class="pill blue">projection</span></div>' +
+      rows.map(function (r) {
+        return '<div class="anch"><div class="anch-l">' + esc(r[0]) + '<br><small style="opacity:.6">' + esc(r[2]) + '</small></div>' +
+          '<div class="anch-v mono">' + esc(r[1]) + ' /km</div></div>';
+      }).join("") +
+      '<div class="chart-cap">A projection off two running days a week, not a target and not a promise. It is here so the paces have somewhere to step to, and it moves the moment you log a real run in Tools. Whatever it says on 14 March is what it says.</div></div>';
+  }
+
+  function anchorCardHtml() {
+    var seg = currentSeg();
+    var t = anchorSec(seg);
+    return '<div class="card">' +
+      '<div class="card-k"><span>Working paces</span><span class="pill ' + (anchorIsMeasured(seg) ? "good" : "blue") + '">' + (anchorIsMeasured(seg) ? "measured" : "estimated") + '</span></div>' +
+      '<div class="anch"><div class="anch-l">Threshold, this block</div><div class="anch-v mono">' + fmtPace(t) + ' /km</div></div>' +
+      '<div class="anch"><div class="anch-l">On the treadmill, 1% incline</div><div class="anch-v mono">' + kmh(t) + ' km/h</div></div>' +
+      '<div class="anch"><div class="anch-l">Easy running</div><div class="anch-v mono">' + esc(CUR.ph.easyPace) + '</div></div>' +
+      '<div class="chart-cap">This is what the key session runs at, nothing more. Log a re-test in Tools if it stops feeling right.</div>' +
+      '</div>';
+  }
+
+  function logFormHtml(dateIso) {
+    var l = logFor(dateIso) || {};
+    return '<div class="card" id="log-card">' +
+      '<div class="card-k"><span>Log a session</span></div>' +
+      '<div class="grid2">' +
+        '<div class="fld"><label for="lg-date">Date</label><input type="date" id="lg-date" value="' + esc(dateIso) + '"></div>' +
+        '<div class="fld"><label for="lg-min">Duration, min</label><input type="number" id="lg-min" inputmode="numeric" min="0" max="600" value="' + (l.min != null ? l.min : "") + '" placeholder="45"></div>' +
+      '</div>' +
+      '<div class="fld"><label for="lg-rpe">Effort, RPE 1 to 10</label><div class="range-row"><input type="range" id="lg-rpe" min="1" max="10" step="1" value="' + (l.rpe != null ? l.rpe : 6) + '"><output id="lg-rpe-out">' + (l.rpe != null ? l.rpe : 6) + '</output></div></div>' +
+      '<div class="fld"><label for="lg-pain">Shin, 0 none to 10 worst</label><div class="range-row"><input type="range" id="lg-pain" min="0" max="10" step="1" value="' + (l.pain != null ? l.pain : 0) + '"><output id="lg-pain-out">' + (l.pain != null ? l.pain : 0) + '</output></div></div>' +
+      '<div class="grid2">' +
+        '<div class="fld"><label for="lg-hr">Avg HR, optional</label><input type="number" id="lg-hr" inputmode="numeric" min="60" max="220" value="' + (l.hr != null ? l.hr : "") + '" placeholder="167"></div>' +
+        '<div class="fld"><label for="lg-pace">Avg pace, optional</label><input type="text" id="lg-pace" inputmode="text" autocomplete="off" value="' + esc(l.pace || "") + '" placeholder="4:48 or 448"></div>' +
+      '</div>' +
+      '<div class="fld"><label for="lg-note">Note, optional</label><textarea id="lg-note" placeholder="How it felt, what the shin said">' + esc(l.note || "") + '</textarea></div>' +
+      '<div class="btn-row"><button class="btn" id="lg-save">Save log</button></div>' +
+      '<div class="chart-cap">Duration and RPE feed the load ratio. The shin score feeds the pain trend.</div>' +
+      '</div>';
+  }
+
+  function nextEventLabel() {
+    var i;
+    for (i = 0; i < EVENTS.length; i++) { if (parseISO(EVENTS[i].date) >= NOW) { return EVENTS[i].label; } }
+    return "week " + (CUR.wi + 1);
+  }
+
+  function viewToday() {
+    var html = "";
+    html += '<div class="card" style="border:0;box-shadow:none;padding:2px 2px 0;background:transparent">' +
+      '<div class="card-k" style="margin-bottom:2px"><span>' + esc(DOWS[NOW.getDay()]) + " " + esc(fmtDay(NOW)) + '</span></div>' +
+      '<div class="card-title" style="font-size:1.5rem">Today</div></div>';
+    html += boneBanner();
+    html += lanesCard();
+    html += nextEventsHtml();
+    html += anchorCardHtml();
+    html += projectionCard();
+    var todays = entriesOn(NOW);
+    if (todays.length) {
+      html += '<div class="card"><div class="card-k"><span>On the plan today</span></div>' +
+        todays.map(function (e) { return renderDay(e.pi, e.wi, e.di, e.day, e.start); }).join("") +
+        '</div>';
+    } else {
+      html += '<div class="card"><div class="card-k"><span>On the plan today</span></div>' +
+        '<div class="chart-cap">Nothing scheduled today' + (NOW > parseISO(HALF_DAY) ? ". The block is complete" : "") + '.</div></div>';
+    }
+    html += logFormHtml(isoOf(NOW));
+    return html;
+  }
+
+  function viewPlan() {
+    var html = heroCard();
+    html += '<div class="edit-hint">Tap any line or value to edit. Changes save on this device. Re-test paces update from Tools.</div>';
+    html += schedule();
+    return html;
+  }
+
+  function viewTrends() {
+    var adh = adherenceToDate();
+    var a = acwr();
+    var lp = latestPain(7);
+    var html = "";
+    html += '<div class="kpis">' +
+      '<div class="kpi"><div class="kpi-n">' + adh.pct + '<small>%</small></div><div class="kpi-l">Adherence to date</div></div>' +
+      '<div class="kpi"><div class="kpi-n">' + adh.done + '<small> / ' + adh.planned + '</small></div><div class="kpi-l">Sessions done</div></div>' +
+      '<div class="kpi"><div class="kpi-n">' + (a.ready ? a.ratio.toFixed(2) : "&mdash;") + '</div><div class="kpi-l">Load ratio, 7d : 28d ' + (a.ready ? (a.ratio > 1.5 ? '<span class="pill red">high</span>' : (a.ratio > 1.3 || a.ratio < 0.8 ? '<span class="pill amber">watch</span>' : '<span class="pill good">sweet spot</span>')) : '<span class="pill blue">collecting</span>') + '</div></div>' +
+      '<div class="kpi"><div class="kpi-n">' + (lp ? lp.pain + '<small> / 10</small>' : "&mdash;") + '</div><div class="kpi-l">Last shin score</div></div>' +
+      '</div>';
+    if (!a.ready) {
+      html += '<div class="chart-cap" style="padding:0 4px">The load ratio needs about ' + Math.max(0, 8 - a.days) + ' more logged days before it is meaningful.</div>';
+    }
+    var tatRows = [], i;
+    for (i = 0; i < FLAT.length; i++) {
+      var f = FLAT[i];
+      tatRows.push({ lab: shortWeekLab(f), v: f.wk.tat || 0, v2: f.wk.tatX || 0, hl: i === CUR_FLAT });
+    }
+    html += '<div class="card"><div class="card-k"><span>Time at threshold, planned per week</span></div>' +
+      svgBars(tatRows, { aria: "planned minutes at threshold per week", color: "#FF6B4A", color2: "#30E0C4", hl: "#F2F5FF" }) +
+      '<div class="legend"><span><i style="background:#FF6B4A"></i>run min</span><span><i style="background:#30E0C4"></i>bike-threshold min</span><span><i style="background:#F2F5FF"></i>this week</span></div>' +
+      '<div class="chart-cap">Pace holds, minutes climb, projections step the pace down. Dips are cut-backs and the taper.</div></div>';
+    var volRows = FLAT.map(function (f, ix) { return { lab: shortWeekLab(f), v: f.wk.km || 0, hl: ix === CUR_FLAT }; });
+    html += '<div class="card"><div class="card-k"><span>Planned run km per week, reps only</span></div>' +
+      svgBars(volRows, { aria: "planned run km per week", color: "#4A7CFF", hl: "#F2F5FF" }) + '</div>';
+    html += '<div class="card"><div class="card-k"><span>Your logged load, weekly sRPE</span></div>' +
+      svgBars(weeklyLoads(10), { aria: "weekly session RPE load", color: "#9D7BFF", hl: "#F2F5FF" }) +
+      '<div class="chart-cap">Minutes and RPE summed per week, from your logs. Smooth steps beat spikes.</div></div>';
+    html += '<div class="card"><div class="card-k"><span>Shin score, last 28 days</span></div>' +
+      svgLine(painSeries(28), { ymax: 10, aria: "shin pain last 28 days", guides: [{ v: 3, lab: "amber 3", color: "#FFB020" }, { v: 5, lab: "red 5", color: "#FF5470" }] }) +
+      '<div class="chart-cap">Under 3 and settling by morning is fine. At 3, modify. At 5, stop and get it seen.</div></div>';
+    return html;
+  }
+
+  function viewTools() {
+    var seg = currentSeg();
+    var defTarget = (NOW < parseISO("2026-08-17")) ? "A" : (NOW < parseISO("2026-09-14") ? "B" : (NOW < parseISO("2026-10-12") ? "C" : "D"));
+    var html = "";
+    html += '<div class="card"><div class="card-k"><span>Re-test engine</span></div>' +
+      '<div class="card-title">Log a 5K re-test</div>' +
+      '<div class="chart-cap" style="margin:6px 0 10px">Ran a 5K and the paces in here feel wrong? Put the time in and everything moves with it.</div>' +
+      '<div class="grid2">' +
+        '<div class="fld"><label for="rt-time">5K time, mm:ss</label><input type="text" id="rt-time" inputmode="text" autocomplete="off" placeholder="21:40 or 2140"></div>' +
+        '<div class="fld"><label for="rt-seg">Apply to</label><select id="rt-seg">' +
+          '<option value="B"' + (defTarget === "B" ? " selected" : "") + '>Weeks 5 to 8</option>' +
+          '<option value="C"' + (defTarget === "C" ? " selected" : "") + '>Weeks 9 to 12</option>' +
+          '<option value="D"' + (defTarget === "D" ? " selected" : "") + '>Weeks 13 to 16</option>' +
+          '<option value="A">Weeks 1 to 4</option>' +
+        '</select></div>' +
+      '</div>' +
+      '<div class="btn-row"><button class="btn" id="rt-compute">Compute</button><button class="btn ghost" id="rt-apply" disabled>Apply as anchor</button></div>' +
+      '<div id="rt-result"></div>' +
+      '</div>';
+    html += '<div class="card"><div class="card-k"><span>Anchors in force</span></div>' +
+      ["A", "B", "C", "D"].map(function (s) {
+        return '<div class="anch"><div class="anch-l"><b>' + esc(ANCHOR_META[s].name) + '</b>, ' + esc(ANCHOR_META[s].scope) + '<br><span class="chart-cap">' + esc(anchors.meta[s] && anchors.meta[s].note ? anchors.meta[s].note : ANCHOR_META[s].src) + '</span></div>' +
+          '<div class="anch-v mono">' + fmtPace(anchorSec(s)) +
+          (anchorIsMeasured(s) ? ' <button class="btn small danger" data-reset-anchor="' + s + '">reset</button>' : ' <span class="pill blue">proj</span>') + '</div></div>';
+      }).join("") +
+      '<div class="chart-cap">Current segment: ' + esc(ANCHOR_META[seg].name) + '. Defaults shown until a re-test replaces them.</div></div>';
+    html += '<div class="card"><div class="card-k"><span>Treadmill conversion</span></div>' +
+      '<div class="chart-cap" style="margin-bottom:9px">Set 1% incline and read the speed. At threshold pace a 1% gradient replaces the air resistance you are not running through, so 1% on the belt equals flat road. Do not use 0% and do not use 2%, one leaves the session easier than written and the other turns it into a hill workout.</div>' +
+      ["A", "B", "C", "D"].map(function (g) {
+        return '<div class="anch"><div class="anch-l">' + esc(ANCHOR_META[g].name) + ', ' + esc(ANCHOR_META[g].scope) + '</div>' +
+          '<div class="anch-v mono">' + fmtPace(anchorSec(g)) + ' &rarr; ' + kmh(anchorSec(g)) + ' km/h</div></div>';
+      }).join("") +
+                  '<div class="anch"><div class="anch-l">HYROX 1km splits</div><div class="anch-v mono">4:40 &rarr; ' + kmh(280) + ' km/h</div></div>' +
+            '<div class="anch"><div class="anch-l">Easy running</div><div class="anch-v mono">5:30 to 6:00 &rarr; ' + kmh(360) + ' to ' + kmh(330) + ' km/h</div></div>' +
+      '<div class="chart-cap">Belts drift and most read optimistic, so trust heart rate over the display. If the session feels right at 178 but the belt says otherwise, believe the heart rate. Treadmill speeds move with the anchors, so a logged re-test updates these too.</div></div>';
+    html += '<div class="card"><div class="card-k"><span>Heart-rate zones</span></div>' +
+      '<div class="anch"><div class="anch-l">Easy, Zone 2</div><div class="anch-v mono">148&ndash;156</div></div>' +
+      '<div class="anch"><div class="anch-l">Sub-threshold band, key runs</div><div class="anch-v mono">160&ndash;170</div></div>' +
+      '<div class="anch"><div class="anch-l">Threshold ceiling, do not cross in keys</div><div class="anch-v mono">178</div></div>' +
+      '<div class="anch"><div class="anch-l">VO2 and racing, Zone 5</div><div class="anch-v mono">178&ndash;190</div></div>' +
+      '<div class="chart-cap">The June T30 averaged 173 but a T30 average reads low, and the Fenix now estimates 182. 178 is the working ceiling until a parkrun settles it.</div></div>';
+    html += '<div class="card"><div class="card-k"><span>Backup and restore</span></div>' +
+      '<div class="chart-cap" style="margin-bottom:9px">Data lives on this device. Phones can clear storage, so export after big weeks and keep the text safe.</div>' +
+      '<div class="btn-row"><button class="btn ghost" id="bk-export">Export to text</button><button class="btn ghost" id="bk-copy">Copy</button><button class="btn" id="bk-import">Import from text</button></div>' +
+      '<div class="fld" style="margin-top:10px"><label for="bk-text">Backup text</label><textarea id="bk-text" style="min-height:76px" placeholder="Export fills this. Paste a backup here and tap Import."></textarea></div>' +
+      '</div>';
+    html += '<div class="card"><div class="card-k"><span>Danger zone</span></div>' +
+      '<div class="btn-row"><button class="btn danger" id="rs-progress">Reset ticks</button><button class="btn danger" id="rs-logs">Reset logs</button><button class="btn danger" id="rs-strength">Reset strength</button><button class="btn danger" id="rs-edits">Reset edits</button></div>' +
+      '<div class="chart-cap" style="margin-top:8px">Each asks before it deletes. Export first.</div></div>';
+    html += '<div class="chart-cap" style="padding:0 6px">Threshold paces from the Daniels curve. Load ratio per Foster sRPE, target band 0.8 to 1.3. Calibration check: 22:43 gives a 4:48 threshold, matching the T30.</div>';
+    return html;
+  }
+
+  var content = document.getElementById("content");
+
+  function renderTabbar() {
+    var btns = document.querySelectorAll(".tbtn");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-tab") === ACTIVE_TAB;
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+
+  function render() {
+    var open = {}, had = false;
+    content.querySelectorAll("details[data-key]").forEach(function (dd) {
+      open[dd.getAttribute("data-key")] = dd.open; had = true;
+    });
+    var html = "";
+    if (ACTIVE_TAB === "today") { html = viewToday(); }
+    else if (ACTIVE_TAB === "plan") { html = viewPlan(); }
+    else if (ACTIVE_TAB === "trends") { html = viewTrends(); }
+    else { html = viewTools(); }
+    content.innerHTML = html;
+    if (had) {
+      content.querySelectorAll("details[data-key]").forEach(function (dd) {
+        var k = dd.getAttribute("data-key");
+        if (Object.prototype.hasOwnProperty.call(open, k)) { dd.open = open[k]; }
+      });
+    }
+    renderTabbar();
+  }
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) { return; }
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) { window.clearTimeout(toastTimer); }
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
+  }
+  function askConfirm(msg) {
+    try {
+      if (typeof window.confirm === "function") { return window.confirm(msg) !== false; }
+    } catch (err) {  }
+    return true;
+  }
+  function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+  function numVal(id) { var v = parseFloat(val(id)); return isNaN(v) ? null : v; }
+
+  var pendingRetest = null;
+
+  function handleRetestCompute() {
+    var tSec = parseTimeStr(val("rt-time"));
+    var box = document.getElementById("rt-result");
+    var applyBtn = document.getElementById("rt-apply");
+    if (!box) { return; }
+    if (tSec == null) {
+      pendingRetest = null;
+      if (applyBtn) { applyBtn.disabled = true; }
+      box.innerHTML = '<div class="chart-cap" style="margin-top:8px">Enter a 5K time as mm:ss, for example 21:40.</div>';
+      return;
+    }
+    var vd = vdotFromRace(5000, tSec);
+    var t = tPaceSec(vd);
+    var iP = iPaceSec(vd);
+    var eR = ePaceRange(vd);
+    pendingRetest = { tSec: tSec, vdot: vd, t: Math.round(t) };
+    if (applyBtn) { applyBtn.disabled = false; }
+    box.innerHTML = '<div class="res-grid">' +
+      '<div class="res"><div class="res-k">Threshold, T</div><div class="res-v">' + fmtPace(t) + '<small> /km</small></div></div>' +
+      '<div class="res"><div class="res-k">Easy range, E</div><div class="res-v">' + fmtPace(eR[0]) + '<small>&ndash;' + fmtPace(eR[1]) + '</small></div></div>' +
+      '<div class="res"><div class="res-k">Interval, I</div><div class="res-v">' + fmtPace(iP) + '<small> /km</small></div></div>' +
+      '</div>' +
+      '<div class="chart-cap" style="margin-top:8px">Apply to set the block threshold to ' + fmtPace(t) + '.</div>';
+  }
+
+  function handleRetestApply() {
+    if (!pendingRetest) { return; }
+    var seg = val("rt-seg") || "B";
+    anchors[seg] = pendingRetest.t;
+    anchors.meta[seg] = { note: "5K " + fmtClock(pendingRetest.tSec) + ", set " + fmtDay(NOW), at: isoOf(NOW) };
+    saveAnchors();
+    pendingRetest = null;
+    render();
+    toast("Anchor set to " + fmtPace(anchors[seg]) + ", paces updated");
+  }
+
+  function handleLogSave() {
+    var iso = val("lg-date") || isoOf(NOW);
+    var entry = {
+      min: numVal("lg-min"),
+      rpe: numVal("lg-rpe"),
+      pain: numVal("lg-pain"),
+      hr: numVal("lg-hr"),
+      pace: normPace(val("lg-pace")),
+      note: (val("lg-note") || "").trim() || null,
+      at: isoOf(NOW)
+    };
+    if (entry.min == null && entry.pain == null && !entry.note) {
+      toast("Add at least minutes or a shin score");
+      return;
+    }
+    LOGS.days[iso] = entry;
+    saveLogs();
+    render();
+    toast("Logged " + iso + (entry.min && entry.rpe ? ", load " + Math.round(entry.min * entry.rpe) : ""));
+  }
+
+  function handleExport() {
+    var box = document.getElementById("bk-text");
+    if (!box) { return; }
+    box.value = JSON.stringify({ v: 1, exportedAt: isoOf(NOW), progress: progress, edits: edits, logs: LOGS, anchors: anchors, strength: STRENGTH });
+    toast("Backup written below");
+  }
+  function handleCopy() {
+    var box = document.getElementById("bk-text");
+    if (!box || !box.value) { toast("Export first"); return; }
+    box.focus();
+    box.select();
+    var ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value);
+        ok = true;
+      } else { ok = document.execCommand("copy"); }
+    } catch (err) { ok = false; }
+    toast(ok ? "Copied" : "Select and copy manually");
+  }
+  function handleImport() {
+    var box = document.getElementById("bk-text");
+    if (!box || !box.value.trim()) { toast("Paste a backup first"); return; }
+    var data = null;
+    try { data = JSON.parse(box.value); } catch (err) { toast("That is not valid backup text"); return; }
+    if (!data || typeof data !== "object" || !data.v) { toast("That is not a backup from this app"); return; }
+    if (!askConfirm("Replace everything on this device with the pasted backup?")) { return; }
+    if (data.progress && data.progress.done) { progress = { done: data.progress.done }; saveProgress(); }
+    if (data.edits) { edits = data.edits; saveEdits(); }
+    if (data.logs && data.logs.days) { LOGS = { days: data.logs.days }; saveLogs(); }
+    if (data.anchors) { anchors = { A: data.anchors.A || null, B: data.anchors.B || null, C: data.anchors.C || null, D: data.anchors.D || null, meta: data.anchors.meta || {} }; saveAnchors(); }
+    if (data.strength && typeof data.strength === "object") { STRENGTH = data.strength; saveStrength(); }
+    render();
+    toast("Backup restored");
+  }
+
+  document.addEventListener("click", function (event) {
+    var t = event.target;
+    if (!t || !t.closest) { return; }
+
+    var tabBtn = t.closest(".tbtn");
+    if (tabBtn) {
+      ACTIVE_TAB = tabBtn.getAttribute("data-tab");
+      saveTab();
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    var addEx = t.closest("[data-add-ex]");
+    if (addEx) {
+      var ak = addEx.getAttribute("data-add-ex");
+      strEnsure(ak).extra.push({ name: "", scheme: "", actual: "" });
+      saveStrength();
+      render();
+      toast("Exercise added");
+      return;
+    }
+    var remEx = t.closest("[data-remove-ex]");
+    if (remEx) {
+      var rexId = remEx.getAttribute("data-remove-ex");
+      var rk = remEx.getAttribute("data-day");
+      var rs = strEnsure(rk);
+      if (rexId.charAt(0) === "x") {
+        rs.extra.splice(parseInt(rexId.slice(1), 10), 1);
+      } else {
+        if (rs.hidden.indexOf(rexId) < 0) { rs.hidden.push(rexId); }
+        delete rs.over[rexId];
+        delete rs.log[rexId];
+      }
+      saveStrength();
+      render();
+      toast("Exercise removed");
+      return;
+    }
+    var dayBtn = t.closest(".d-check");
+    if (dayBtn) {
+      var k = dayBtn.getAttribute("data-day");
+      progress.done[k] = !progress.done[k];
+      saveProgress();
+      render();
+      return;
+    }
+    var rst = t.closest("[data-reset-anchor]");
+    if (rst) {
+      var seg = rst.getAttribute("data-reset-anchor");
+      if (askConfirm("Reset the " + ANCHOR_META[seg].name + " back to its projection?")) {
+        anchors[seg] = null;
+        delete anchors.meta[seg];
+        saveAnchors();
+        render();
+        toast("Anchor reset to projection");
+      }
+      return;
+    }
+    if (t.closest("#rt-compute")) { handleRetestCompute(); return; }
+    if (t.closest("#rt-apply")) { handleRetestApply(); return; }
+    if (t.closest("#lg-save")) { handleLogSave(); return; }
+    if (t.closest("#bk-export")) { handleExport(); return; }
+    if (t.closest("#bk-copy")) { handleCopy(); return; }
+    if (t.closest("#bk-import")) { handleImport(); return; }
+    if (t.closest("#rs-progress")) {
+      if (askConfirm("Clear every ticked session?")) { progress = { done: {} }; saveProgress(); render(); toast("Ticks cleared"); }
+      return;
+    }
+    if (t.closest("#rs-logs")) {
+      if (askConfirm("Clear every logged session, load and shin score?")) { LOGS = { days: {} }; saveLogs(); render(); toast("Logs cleared"); }
+      return;
+    }
+    if (t.closest("#rs-strength")) {
+      if (askConfirm("Clear every strength edit and logged load?")) { STRENGTH = {}; saveStrength(); render(); toast("Strength cleared"); }
+      return;
+    }
+    if (t.closest("#rs-edits")) {
+      if (askConfirm("Clear every edited session line and metric?")) { edits = {}; saveEdits(); render(); toast("Edits cleared"); }
+      return;
+    }
+  });
+
+  document.addEventListener("input", function (event) {
+    var t = event.target;
+    if (!t || !t.id) { return; }
+    if (t.id === "lg-rpe") { var o1 = document.getElementById("lg-rpe-out"); if (o1) { o1.textContent = t.value; } }
+    if (t.id === "lg-pain") { var o2 = document.getElementById("lg-pain-out"); if (o2) { o2.textContent = t.value; } }
+  });
+  document.addEventListener("change", function (event) {
+    var t = event.target;
+    if (t && t.id === "lg-date") {
+      var iso = t.value;
+      var card = document.getElementById("log-card");
+      if (card && iso) {
+        var holder = document.createElement("div");
+        holder.innerHTML = logFormHtml(iso);
+        card.parentNode.replaceChild(holder.firstChild, card);
+      }
+    }
+  });
+
+  document.addEventListener("focusout", function (event) {
+    var t = event.target;
+    if (!t || !t.getAttribute) { return; }
+    var editType = t.getAttribute("data-edit");
+    if (!editType) { return; }
+    var k = t.getAttribute("data-day");
+    var v = (t.textContent || "").replace(/\s+/g, " ").trim();
+
+    if (editType === "str-name" || editType === "str-scheme" || editType === "str-actual") {
+      var exId = t.getAttribute("data-ex");
+      var st = strEnsure(k);
+      if (editType === "str-actual") {
+        if (exId.charAt(0) === "x") {
+          var xi = parseInt(exId.slice(1), 10);
+          if (st.extra[xi]) { st.extra[xi].actual = v; }
+        } else if (v) { st.log[exId] = v; } else { delete st.log[exId]; }
+      } else {
+        var field = (editType === "str-name") ? "name" : "scheme";
+        if (exId.charAt(0) === "x") {
+          var xj = parseInt(exId.slice(1), 10);
+          if (st.extra[xj]) { st.extra[xj][field] = v; }
+        } else {
+          if (!st.over[exId]) { st.over[exId] = {}; }
+          st.over[exId][field] = v;
+        }
+      }
+      saveStrength();
+      return;
+    }
+
+    if (!edits[k]) { edits[k] = {}; }
+    if (editType === "text") {
+      if (v) { edits[k].text = v; } else { delete edits[k].text; }
+    } else if (editType === "metric") {
+      var mk = t.getAttribute("data-mk");
+      if (!edits[k].metrics) { edits[k].metrics = {}; }
+      if (v) { edits[k].metrics[mk] = v; } else { delete edits[k].metrics[mk]; }
+    }
+    if (edits[k].metrics && !Object.keys(edits[k].metrics).length) { delete edits[k].metrics; }
+    if (edits[k].text == null && !edits[k].metrics) { delete edits[k]; }
+    saveEdits();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      var t = event.target;
+      if (t && t.getAttribute && t.getAttribute("data-edit")) {
+        event.preventDefault();
+        if (t.blur) { t.blur(); }
+      }
+    }
+  });
+
+  window.__ken = {
+    render: render,
+    totalDays: totalDays,
+    doneCount: doneCount,
+    currentFlatIndex: currentFlatIndex,
+    flat: FLAT,
+    phases: PHASES,
+    now: NOW,
+    vdotFromRace: vdotFromRace,
+    tPaceSec: tPaceSec,
+    vdotFromTPace: vdotFromTPace,
+    race5kSecFromVdot: race5kSecFromVdot,
+    anchorSec: anchorSec,
+    anchors: function () { return anchors; },
+    logs: function () { return LOGS; },
+    strength: function () { return STRENGTH; },
+    stats: weekStats,
+    acwr: acwr,
+    setTab: function (tab) { ACTIVE_TAB = tab; render(); }
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
